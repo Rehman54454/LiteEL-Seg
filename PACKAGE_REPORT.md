@@ -1,7 +1,7 @@
-# Package report: Paper-code/
+# Package report: LiteEL-Seg/
 
-Built 2026-11-07 by copying from the project (`Solar-Defect-Segment/`); nothing outside `Paper-code/` was moved, renamed, deleted
-or edited. Checks were run with the `c2f-seg` environment from inside `Paper-code/`.
+Built 2026-11-07 by copying from the project (`Solar-Defect-Segment/`); nothing outside `LiteEL-Seg/` was moved, renamed, deleted
+or edited. Checks were run with the `c2f-seg` environment from inside `LiteEL-Seg/`.
 
 ## Checks
 
@@ -13,7 +13,7 @@ or edited. Checks were run with the `c2f-seg` environment from inside `Paper-cod
 | Build every model config once (forward pass, no training, no weight download) | **77 / 77 built (48 train configs + 29 model configs), output shape checked** |
 | `python reproduce/T4.py --from-results` | ran; wrote T4_main_comparison and T5_statistical_tests to outputs/regenerated_tables/ (removed after the check) |
 | `python scripts/paper_suite/tables.py --from-results` (all tables) vs the shipped `results/tables/` | **16 / 16 files (T1-T8, .md and .tex) byte-identical** |
-| Files outside `Paper-code/` before vs after (path, size, modification time) | **110,835 files before and after; 0 added, 0 removed, 0 changed** |
+| Files outside `LiteEL-Seg/` before vs after (path, size, modification time) | **110,835 files before and after; 0 added, 0 removed, 0 changed** |
 | Excluded file types present (images, figures, PDFs, weights, ONNX, .npz/.npy, TensorBoard events, caches, console logs) | **0** |
 | Absolute paths in any file (searched: drive letter C followed by a colon and a slash or backslash; the user's home folder name, either slash) | **0** |
 
@@ -36,7 +36,7 @@ Total size: **13.81 MB** in **644** files.
 
 ## What was adapted in the copies (behaviour unchanged)
 
-- **Data locations** come from environment variables with defaults inside `Paper-code/`:
+- **Data locations** come from environment variables with defaults inside `LiteEL-Seg/`:
   - `configs/default.yaml` uses `${DATA_ROOT:-data/UCF-EL-Defect}`;
   - the CSB configs use `${CSB_ROOT:-data/CSB}/prepared`;
   - `src/utils/logger.py:load_config` expands `${VAR:-default}` (strings without it are unchanged);
@@ -58,17 +58,17 @@ Total size: **13.81 MB** in **644** files.
 
 ## Metadata update (2026-11-07)
 
-Only files inside `Paper-code/` were changed.
+Only files inside `LiteEL-Seg/` were changed.
 
 | File | Change |
 |---|---|
-| `CITATION.cff` | Author set: Zafar, Muhammad Abdul Rehman, with the CUST affiliation. Every `TODO` removed. `date-released` set to 2026-11-07. `repository-code` added as a clearly marked placeholder (`https://github.com/<username>/Paper-code`). `references` added: Fioresi et al. 2022 (IEEE JPV 12(1):53-61, doi 10.1109/JPHOTOV.2021.3131059; UCF-EL) and Pratt, Mattheus, Klein 2023 (Systems and Soft Computing 5, 200048; CSB `dataset_20221008`). |
-| `README.md` | New "Author" line. CSB citation: `dataset_20221008`, with the `pratt2023benchmark` BibTeX. `pratt2021defect` listed as related prior work only, not as the dataset citation. UCF-EL and PV-S3 citations unchanged. New "How to cite this repository" section: `@software` entry from `CITATION.cff`, paper citation "to be added after publication", URL placeholder marked. |
+| `CITATION.cff` | Author set: Zafar, Muhammad Abdul Rehman, with the CUST affiliation. Every `TODO` removed. `date-released` set to 2026-11-07. `repository-code` and `url` set to `https://github.com/Rehman54454/LiteEL-Seg`. `references` added: Fioresi et al. 2022 (IEEE JPV 12(1):53-61, doi 10.1109/JPHOTOV.2021.3131059; UCF-EL) and Pratt, Mattheus, Klein 2023 (Systems and Soft Computing 5, 200048; CSB `dataset_20221008`). |
+| `README.md` | New "Author" line. CSB citation: `dataset_20221008`, with the `pratt2023benchmark` BibTeX. `pratt2021defect` listed as related prior work only, not as the dataset citation. UCF-EL and PV-S3 citations unchanged. New "How to cite this repository" section: `@software` entry from `CITATION.cff`, paper citation "to be added after publication", URL `https://github.com/Rehman54454/LiteEL-Seg`. Installation starts with `git clone https://github.com/Rehman54454/LiteEL-Seg.git`. |
 | `LICENSE` | Copyright (c) 2026 Muhammad Abdul Rehman Zafar. |
 | `scripts/paper_suite/make_release.py` | The LICENSE and CITATION templates it writes now carry the same author (they still said "The LiteEL-Seg authors" and "TODO"). |
 
-**Placeholder search** over the whole package (`TODO`, `<author>`, `Your Name`, `TBD`, `LiteEL-Seg authors`, `<username>`):
-- The only remaining placeholder is the intentional, marked repository URL (`<username>`) in `CITATION.cff` and `README.md`.
+**Placeholder search** over the whole package (`TODO`, `<author>`, `Your Name`, `TBD`, `LiteEL-Seg authors`, GitHub username/URL placeholders):
+- No placeholders remain; the repository URL is `https://github.com/Rehman54454/LiteEL-Seg` in `CITATION.cff` and `README.md`.
 - `epoch_XXXX.pt` in two reports is a file-name pattern, not a placeholder.
 - `MODEL_CARD.md` is not part of this package (it lives in `release/`), so there was nothing to update.
 
@@ -82,4 +82,4 @@ Only files inside `Paper-code/` were changed.
 | `scripts.paper_suite.make_release` | imports |
 | Absolute paths in the package | 0 |
 | Excluded or cache folders left behind | 0 |
-| Files outside `Paper-code/` | 110,835 before and after, 0 added or changed |
+| Files outside `LiteEL-Seg/` | 110,835 before and after, 0 added or changed |

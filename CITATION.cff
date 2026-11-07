@@ -7,8 +7,8 @@ authors:
   - family-names: "Zafar"
     given-names: "Muhammad Abdul Rehman"
     affiliation: "Department of Computer Engineering, Capital University of Science and Technology (CUST), Islamabad, Pakistan"
-# PLACEHOLDER: replace <username> with the GitHub account once the repository is published.
-repository-code: "https://github.com/<username>/Paper-code"
+repository-code: "https://github.com/Rehman54454/LiteEL-Seg"
+url: "https://github.com/Rehman54454/LiteEL-Seg"
 version: "1.0.0"
 date-released: "2026-11-07"
 keywords: [photovoltaics, electroluminescence, semantic segmentation, lightweight, UCF-EL]

@@ -3,7 +3,7 @@
   python reproduce/T4.py                 # full pipeline: train (with --resume) -> test -> statistics -> table
   python reproduce/T4.py --from-results  # only rebuild the table from the shipped results/ folder (no data, no GPU)
 
-Run from the Paper-code/ folder. Training commands use --resume, so the script can be re-run after an interruption.
+Run from the LiteEL-Seg/ folder. Training commands use --resume, so the script can be re-run after an interruption.
 """
 import os
 import subprocess

@@ -23,7 +23,7 @@ on par with R50. All claims with their evidence are listed in `CLAIMS.md`.
 ## Folder structure
 
 ```
-Paper-code/
+LiteEL-Seg/
 ├── configs/                  # all configs; INDEX.md maps config -> runs -> paper table
 │   ├── model/                # model definitions
 │   ├── train/                # training recipes (paper and development)
@@ -80,6 +80,8 @@ Paper-code/
 ## Installation
 
 ```
+git clone https://github.com/Rehman54454/LiteEL-Seg.git
+cd LiteEL-Seg
 conda env create -f environment.yml      # exact versions of the environment used for the paper (python 3.10, torch 2.7 + cu128)
 conda activate liteel-seg
 # alternative: pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu128
@@ -186,7 +188,7 @@ publication.
   year      = {2026},
   month     = {11},
   license   = {MIT},
-  url       = {https://github.com/<username>/Paper-code},  % PLACEHOLDER: replace <username> once the repository is public
+  url       = {https://github.com/Rehman54454/LiteEL-Seg},
   note      = {Department of Computer Engineering, Capital University of Science and Technology (CUST), Islamabad, Pakistan}
 }
 % Paper: to be added after publication.
