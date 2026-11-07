@@ -1,0 +1,67 @@
+﻿# ps_b3_unet_r18_pvs3 = Phase-3: baseline ps_b3_unet_r18 trained EXACTLY the PV-S3 way. The body is copied from e7_pvs3_protocol.yaml; only
+# run_name and model_config differ. Only the two baselines selected by validation (outputs/paper_suite/selection.json) are trained.
+run_name: ps_b3_unet_r18_pvs3
+model_config: configs/model/ps_b3_unet_r18.yaml
+
+paths:
+  splits_dir: data_splits/pvs3
+
+data:
+  resize_short: 299
+  crop_size: 224
+
+train:
+  batch_size: 16
+  num_workers: 8
+  prefetch_factor: 4
+  max_epochs: 30
+  amp_dtype: bf16
+  optimizer: sgd
+  momentum: 0.9
+  schedule: poly
+  lr: 1.0e-2
+  encoder_lr_mult: 1.0
+  weight_decay: 1.0e-4
+  warmup_epochs: 0
+  min_lr: 0.0
+  grad_clip: 0.0
+  ema_decay: 0.999
+  keep_last: 1
+  save_last: true
+  subset: null
+  val_subset: null
+  deterministic: false
+
+eval:
+  mode: native
+  protocol: pvs3
+  test_best: false
+  test_last: true
+  tta_flip: false
+  smooth_window: 1
+
+early_stopping:
+  patience: 1000            # never stop early: PV-S3 reports the final epoch
+  min_delta: 0.0
+
+loss:
+  ignore_background: true
+  class_weights: {mode: null}
+  weights: {ce: 1.0, dice: 0.0, focal: 0.0, skeleton_recall: 0.0, boundary: 0.0, deep_supervision: 0.0}
+  dice_include_background: false
+  focal_gamma: 2.0
+  skeleton: {class_id: 1, tube_iters: 1}
+  edge_kernel: 3
+
+augment:
+  scale_range: [0.5, 2.0]
+  hflip_p: 0.5
+  vflip_p: 0.0
+  rot90_p: 0.0
+  brightness: 0.2
+  contrast: 0.5
+  jitter_p: 0.8
+  copy_paste: {enabled: false, p: 0.0}
+
+sampler:
+  enabled: false

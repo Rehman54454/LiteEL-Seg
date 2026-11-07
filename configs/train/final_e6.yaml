@@ -1,0 +1,64 @@
+# final_e6 = E6 recipe (configs/train/e6_mnv3_448_rarefix.yaml) on the FULL official training split
+# (data_splits/ucf_el/train.csv, 8,587 cells, no hold-out): LiteEL-Seg plain decoder on mobilenetv3_large_100,
+# multi-scale 0.6-1.5 x 448 with a 416 crop, inference at short side 448 (native-resolution metrics),
+# inverse-sqrt class weights capped at 3x (crack, contact) / 10x (interconnect, corrosion) background,
+# background OHEM, fixed 100 epochs, last.pt. Seeds 42/43/44 via --set seed=... run_name=final_e6_s43/_s44.
+run_name: final_e6
+model_config: configs/model/stage1_mnv3l.yaml
+
+paths:
+  splits_dir: data_splits/ucf_el
+
+data:
+  resize_short: 448
+  crop_size: 416
+
+train:
+  batch_size: 16
+  num_workers: 8
+  prefetch_factor: 4
+  max_epochs: 100
+  amp_dtype: bf16
+  lr: 1.0e-3
+  encoder_lr_mult: 1.0
+  weight_decay: 1.0e-2
+  warmup_epochs: 5
+  min_lr: 1.0e-6
+  grad_clip: 1.0
+  ema_decay: 0.999
+  keep_last: 2
+  save_last: true
+  subset: null
+  val_subset: null
+  deterministic: false
+
+eval:
+  mode: native
+  infer_short: 448
+  tta_flip: false
+  smooth_window: 5
+  monitor_classes: [1, 2]
+  protocol: ours
+  test_best: false
+  test_last: true
+  test_avg_last: 0
+
+early_stopping:
+  patience: 100000
+  min_delta: 0.0
+
+loss:
+  class_weights: {mode: inverse_sqrt_freq, max_weight: 50.0, max_ratio_to_bg: [1.0, 3.0, 3.0, 10.0, 10.0]}
+  weights: {ce: 1.0, dice: 1.0, focal: 0.0, skeleton_recall: 0.0, boundary: 0.0, deep_supervision: 0.0, bg_ohem: 0.5}
+  bg_ohem_top_frac: 0.2
+  dice_include_background: false
+  focal_gamma: 2.0
+  skeleton: {class_id: 1, tube_iters: 1}
+  edge_kernel: 3
+
+augment:
+  scale_range: [0.6, 1.5]
+  copy_paste: {enabled: false, p: 0.0}
+
+sampler:
+  enabled: false

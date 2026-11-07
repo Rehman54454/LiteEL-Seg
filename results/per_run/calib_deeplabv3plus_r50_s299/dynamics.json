@@ -1,0 +1,38 @@
+{
+  "run": "calib_deeplabv3plus_r50_s299",
+  "epochs_run": 60,
+  "window": 3,
+  "stopped_best_epoch": 48,
+  "val_iou_std_last_30": {
+    "crack": 0.5975080676400888,
+    "contact": 0.4853852686390144,
+    "interconnect": 2.402097305954276,
+    "corrosion": 4.411459608168527
+  },
+  "monitors": {
+    "mIoU_4 (crack, contact, interconnect, corrosion)": {
+      "best_raw_epoch": 35,
+      "best_raw": 41.856177285962914,
+      "best_smoothed_epoch": 48,
+      "best_smoothed": 41.36020812860232,
+      "would_stop_at": null,
+      "mIoU_4_at_best_smoothed_epoch": 41.22391326831058
+    },
+    "mIoU_3 without corrosion (crack, contact, interconnect)": {
+      "best_raw_epoch": 60,
+      "best_raw": 40.97064266146471,
+      "best_smoothed_epoch": 60,
+      "best_smoothed": 40.955542064390464,
+      "would_stop_at": null,
+      "mIoU_4_at_best_smoothed_epoch": 38.970403528782064
+    },
+    "crack + contact only": {
+      "best_raw_epoch": 42,
+      "best_raw": 52.580711354871255,
+      "best_smoothed_epoch": 44,
+      "best_smoothed": 52.54495223691599,
+      "would_stop_at": null,
+      "mIoU_4_at_best_smoothed_epoch": 40.109681661331464
+    }
+  }
+}

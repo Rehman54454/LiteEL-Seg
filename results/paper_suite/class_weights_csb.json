@@ -1,0 +1,26 @@
+{
+  "inverse_sqrt_freq|0.9999999|50.0|4|outputs\\paper_suite\\csb_splits\\train.csv|1793517003|bgx[1.0, 3.0, 3.0, 10.0]": {
+    "weights": [
+      0.23529411764705882,
+      0.7058823529411764,
+      0.7058823529411764,
+      2.352941176470588
+    ],
+    "pixel_counts": [
+      574337000.0,
+      1213128.0,
+      3254868.0,
+      1057532.0
+    ],
+    "mode": "inverse_sqrt_freq",
+    "beta": 0.9999999,
+    "max_weight": 50.0,
+    "max_ratio_to_bg": [
+      1.0,
+      3.0,
+      3.0,
+      10.0
+    ],
+    "train_csv": "train.csv"
+  }
+}

@@ -1,0 +1,8 @@
+# ps_csb_b3: Phase 4 (CSB dataset_20221008). Copy of configs/model/ps_b3_unet_r18.yaml with num_classes 4.
+model:
+  name: smp_unet
+  encoder: resnet18
+  pretrained: true
+  in_chans: 3
+  num_classes: 4
+  pad_divisor: 32

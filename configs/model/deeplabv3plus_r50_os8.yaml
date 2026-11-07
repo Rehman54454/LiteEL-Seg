@@ -1,0 +1,9 @@
+# DeepLabV3+ ResNet-50 at output stride 8, as in PV-S3 (dilated layer3/layer4, encoder_decoder.py:25-45).
+model:
+  name: smp_deeplabv3plus
+  encoder: resnet50
+  pretrained: true
+  in_chans: 3
+  num_classes: 5
+  pad_divisor: 32
+  encoder_output_stride: 8

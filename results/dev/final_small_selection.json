@@ -1,0 +1,21 @@
+{
+  "runs": {
+    "e5_small448_rarefix": {
+      "val_crack_contact": 0.5395510530828408,
+      "holdout_corrosion_recall": 0.0,
+      "holdout_interconnect_recall": 0.10685417230085038,
+      "holdout_mIoU_4": 0.2571834865250191,
+      "corrosion_collapsed": true
+    },
+    "e6_mnv3_448_rarefix": {
+      "val_crack_contact": 0.5642298267399017,
+      "holdout_corrosion_recall": 0.0,
+      "holdout_interconnect_recall": 0.0007612408225407414,
+      "holdout_mIoU_4": 0.2740287802724693,
+      "corrosion_collapsed": true
+    }
+  },
+  "collapse_threshold": 0.25,
+  "winner": "e6_mnv3_448_rarefix",
+  "note": "all runs collapsed -> chosen on val only"
+}

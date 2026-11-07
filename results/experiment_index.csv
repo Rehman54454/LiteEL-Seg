@@ -1,0 +1,175 @@
+phase,run,seed,config,protocol,mIoU_4_ours,pvs3_metric_mIoU_4,checkpoint
+development,A1_soup_greedy,42,–,ours,51.72,63.73,final_e6_soup_greedy.pt
+development,A1_soup_uniform,42,–,ours,0.00,0.00,final_e6_soup_uniform.pt
+development,A1_soup_uniform_bn,42,–,ours,0.33,0.34,final_e6_soup_uniform_bn.pt
+development,FINAL_s42,42,–,ours,51.72,63.73,last.pt
+development,FINAL_s43,43,–,ours,50.54,64.90,last.pt
+development,FINAL_s44,44,–,ours,53.97,66.65,last.pt
+development,calib_deeplabv3plus_r50,42,configs/train/calib_deeplabv3plus_r50.yaml,ours (pre-key),30.33,,best.pt
+development,calib_deeplabv3plus_r50_s299,42,–,ours (pre-key),46.41,,best.pt
+development,dry_stage3,42,–,ours (pre-key),1.47,,best.pt
+development,e1_lowweight,42,configs/train/e1_lowweight.yaml,ours,47.35,59.36,avg_last5.pt
+development,e1_lowweight,42,configs/train/e1_lowweight.yaml,ours,47.37,59.24,last.pt
+development,e2_res448,42,configs/train/e2_res448.yaml,ours,41.51,48.89,avg_last5.pt
+development,e2_res448,42,configs/train/e2_res448.yaml,ours,41.66,49.07,last.pt
+development,e2_res448,42,configs/train/e2_res448.yaml,ours,45.15,52.14,last.pt
+development,e2_res448,42,configs/train/e2_res448.yaml,ours,44.44,54.77,last.pt
+development,e3_medium,42,configs/train/e3_medium.yaml,ours,48.54,60.35,avg_last5.pt
+development,e3_medium,42,configs/train/e3_medium.yaml,ours,48.56,60.32,last.pt
+development,e3_medium,42,configs/train/e3_medium.yaml,ours,48.52,58.80,last.pt
+development,e4_losses,42,configs/train/e4_losses.yaml,ours,33.70,40.47,avg_last5.pt
+development,e4_losses,42,configs/train/e4_losses.yaml,ours,33.83,40.62,last.pt
+development,e4_losses,42,configs/train/e4_losses.yaml,ours,32.57,38.30,last.pt
+development,e5_small448_rarefix,42,configs/train/e5_small448_rarefix.yaml,ours,37.60,43.64,last.pt
+development,e6_mnv3_448_rarefix,42,configs/train/e6_mnv3_448_rarefix.yaml,ours,52.76,66.12,last.pt
+development,e6_mnv3_448_rarefix_s43,43,configs/train/e6_mnv3_448_rarefix.yaml,ours,49.49,63.12,last.pt
+development,e6_mnv3_448_rarefix_s44,44,configs/train/e6_mnv3_448_rarefix.yaml,ours,49.68,64.45,last.pt
+development,e7_pvs3_protocol,42,configs/train/e7_pvs3_protocol.yaml,pvs3,6.45,80.59,last.pt
+development,e8_kd,42,configs/train/e8_kd.yaml,ours,48.20,62.51,last.pt
+development,e8_kd_s43,43,configs/train/e8_kd.yaml,ours,49.69,63.02,last.pt
+development,e8_kd_s44,44,configs/train/e8_kd.yaml,ours,54.54,67.31,last.pt
+development,e9_context,42,configs/train/e9_context.yaml,ours,48.44,63.16,last.pt
+development,eff_b1,42,configs/train/eff_b1.yaml,ours,52.24,66.59,last.pt
+development,eff_b1,42,configs/train/eff_b1.yaml,ours,52.93,66.85,last.pt
+development,eff_b1_s43,43,configs/train/eff_b1.yaml,ours,46.83,59.76,last.pt
+development,eff_b1_s44,44,configs/train/eff_b1.yaml,ours,50.52,66.85,last.pt
+development,final_e6,42,configs/train/final_e6.yaml,ours,51.72,63.73,last.pt
+development,final_e6,42,configs/train/final_e6.yaml,ours,52.69,64.46,last.pt
+development,final_e6,42,configs/train/final_e6.yaml,ours,51.72,63.73,last.pt
+development,final_e6_s43,43,configs/train/final_e6.yaml,ours,50.54,64.90,last.pt
+development,final_e6_s43,43,configs/train/final_e6.yaml,ours,51.76,65.59,last.pt
+development,final_e6_s43,43,configs/train/final_e6.yaml,ours,50.54,64.90,last.pt
+development,final_e6_s44,44,configs/train/final_e6.yaml,ours,53.97,66.65,last.pt
+development,final_e6_s44,44,configs/train/final_e6.yaml,ours,53.84,66.08,last.pt
+development,final_e6_s44,44,configs/train/final_e6.yaml,ours,53.97,66.65,last.pt
+development,final_r50,42,configs/train/final_r50.yaml,ours,54.32,67.14,last.pt
+development,final_r50_s43,43,configs/train/final_r50.yaml,ours,55.35,69.75,last.pt
+development,final_r50_s44,44,configs/train/final_r50.yaml,ours,53.70,68.41,last.pt
+development,g2_aspp128,42,configs/train/g2_aspp128.yaml,ours,53.42,67.80,last.pt
+development,g2_aspp128,42,configs/train/g2_aspp128.yaml,ours,54.01,67.97,last.pt
+development,g2_aspp128_s43,43,configs/train/g2_aspp128.yaml,ours,51.03,61.51,last.pt
+development,g2_aspp128_s43,43,configs/train/g2_aspp128.yaml,ours,51.69,61.79,last.pt
+development,g2_aspp128_s44,44,configs/train/g2_aspp128.yaml,ours,49.50,62.39,last.pt
+development,g2_aspp128_s44,44,configs/train/g2_aspp128.yaml,ours,50.08,62.76,last.pt
+development,g2_aspp128_skipatt,42,configs/train/g2_aspp128_skipatt.yaml,ours,53.36,68.35,last.pt
+development,g2_aspp128_skipatt,42,configs/train/g2_aspp128_skipatt.yaml,ours,53.53,67.99,last.pt
+development,g2_aspp128_skipatt_s43,43,configs/train/g2_aspp128_skipatt.yaml,ours,52.34,66.29,last.pt
+development,g2_aspp128_skipatt_s43,43,configs/train/g2_aspp128_skipatt.yaml,ours,53.53,67.18,last.pt
+development,g2_aspp128_skipatt_s44,44,configs/train/g2_aspp128_skipatt.yaml,ours,49.51,63.70,last.pt
+development,g2_aspp128_skipatt_s44,44,configs/train/g2_aspp128_skipatt.yaml,ours,50.43,64.23,last.pt
+development,g2_pvs3_protocol,42,configs/train/g2_pvs3_protocol.yaml,pvs3,7.18,78.66,last.pt
+development,g2_pvs3_protocol_s43,43,configs/train/g2_pvs3_protocol.yaml,pvs3,6.33,79.40,last.pt
+development,g2_pvs3_protocol_s44,44,configs/train/g2_pvs3_protocol.yaml,pvs3,7.47,71.01,last.pt
+development,g2_skipatt,42,configs/train/g2_skipatt.yaml,ours,50.09,63.12,last.pt
+development,g2_skipatt,42,configs/train/g2_skipatt.yaml,ours,50.61,62.93,last.pt
+development,g2_skipatt_s43,43,configs/train/g2_skipatt.yaml,ours,52.63,65.62,last.pt
+development,g2_skipatt_s43,43,configs/train/g2_skipatt.yaml,ours,53.53,66.46,last.pt
+development,g2_skipatt_s44,44,configs/train/g2_skipatt.yaml,ours,51.48,65.64,last.pt
+development,g2_skipatt_s44,44,configs/train/g2_skipatt.yaml,ours,52.20,66.08,last.pt
+development,inter_cap20,42,configs/train/inter_cap20.yaml,ours,49.30,63.40,last.pt
+development,long200,42,configs/train/long200.yaml,ours,51.11,64.96,last.pt
+development,lovasz_ft,42,configs/train/lovasz_ft.yaml,ours,48.91,59.83,last.pt
+development,mnv3_aspp,42,configs/train/mnv3_aspp.yaml,ours,47.62,65.12,last.pt
+development,mnv3_aspp,42,configs/train/mnv3_aspp.yaml,ours,48.07,64.93,last.pt
+development,mnv3_aspp_s43,43,configs/train/mnv3_aspp.yaml,ours,47.55,64.63,last.pt
+development,mnv3_aspp_s43,43,configs/train/mnv3_aspp.yaml,ours,48.41,64.41,last.pt
+development,mnv3_aspp_s44,44,configs/train/mnv3_aspp.yaml,ours,49.11,62.90,last.pt
+development,mnv3_aspp_s44,44,configs/train/mnv3_aspp.yaml,ours,49.33,62.72,last.pt
+development,mnv3_os16,42,configs/train/mnv3_os16.yaml,ours,51.15,65.19,last.pt
+development,mnv3_os16_aspp,42,configs/train/mnv3_os16_aspp.yaml,ours,52.72,66.62,last.pt
+development,mnv3_os16_aspp,42,configs/train/mnv3_os16_aspp.yaml,ours,53.36,66.92,last.pt
+development,mnv3_os16_aspp_s43,43,configs/train/mnv3_os16_aspp.yaml,ours,51.78,63.93,last.pt
+development,mnv3_os16_aspp_s43,43,configs/train/mnv3_os16_aspp.yaml,ours,52.66,65.05,last.pt
+development,mnv3_os16_aspp_s44,44,configs/train/mnv3_os16_aspp.yaml,ours,55.16,69.86,last.pt
+development,mnv3_os16_aspp_s44,44,configs/train/mnv3_os16_aspp.yaml,ours,55.85,70.23,last.pt
+development,mnv3_os16_s43,43,configs/train/mnv3_os16.yaml,ours,50.69,64.54,last.pt
+development,mnv3_os16_s44,44,configs/train/mnv3_os16.yaml,ours,51.47,65.87,last.pt
+development,mnv3_wide,42,configs/train/mnv3_wide.yaml,ours,50.43,63.60,last.pt
+development,stage1_base,42,configs/train/stage1_base.yaml,ours (pre-key),37.42,,best.pt
+development,stage1_base_v2,42,configs/train/stage1_base_v2.yaml,ours,43.71,61.01,best.pt
+development,stage1_base_v2,42,configs/train/stage1_base_v2.yaml,ours,46.39,68.79,last.pt
+development,stage2_structure_v2,42,configs/train/stage2_structure_v2.yaml,ours,43.65,72.06,best.pt
+development,stage2_structure_v2,42,configs/train/stage2_structure_v2.yaml,ours,44.49,68.17,last.pt
+development,stage3_full_v2,42,configs/train/stage3_full_v2.yaml,ours,42.30,67.81,best.pt
+development,stage3_full_v2,42,configs/train/stage3_full_v2.yaml,ours,42.12,66.80,last.pt
+paper suite,e7_pvs3_protocol,42,configs/train/e7_pvs3_protocol.yaml,pvs3,6.45,80.59,e7_pvs3_protocol/last.pt
+paper suite,e7_pvs3_protocol_s43,43,configs/train/e7_pvs3_protocol.yaml,pvs3,6.59,79.43,e7_pvs3_protocol_s43/last.pt
+paper suite,e7_pvs3_protocol_s44,44,configs/train/e7_pvs3_protocol.yaml,pvs3,6.16,74.04,e7_pvs3_protocol_s44/last.pt
+paper suite,e7_pvs3_protocol_s45,45,configs/train/e7_pvs3_protocol.yaml,pvs3,6.00,77.92,e7_pvs3_protocol_s45/last.pt
+paper suite,e7_pvs3_protocol_s46,46,configs/train/e7_pvs3_protocol.yaml,pvs3,6.76,79.57,e7_pvs3_protocol_s46/last.pt
+paper suite,final_e6,42,configs/train/final_e6.yaml,ours,51.72,63.73,final_e6/last.pt
+paper suite,final_e6_s43,43,configs/train/final_e6.yaml,ours,50.54,64.90,final_e6_s43/last.pt
+paper suite,final_e6_s44,44,configs/train/final_e6.yaml,ours,53.98,66.65,final_e6_s44/last.pt
+paper suite,final_e6_s45,45,configs/train/final_e6.yaml,ours,52.07,66.79,final_e6_s45/last.pt
+paper suite,final_e6_s46,46,configs/train/final_e6.yaml,ours,50.45,63.61,final_e6_s46/last.pt
+paper suite,final_r50,42,configs/train/final_r50.yaml,ours,54.32,67.14,final_r50/last.pt
+paper suite,final_r50_s43,43,configs/train/final_r50.yaml,ours,55.35,69.74,final_r50_s43/last.pt
+paper suite,final_r50_s44,44,configs/train/final_r50.yaml,ours,53.70,68.41,final_r50_s44/last.pt
+paper suite,final_r50_s45,45,configs/train/final_r50.yaml,ours,53.58,69.67,final_r50_s45/last.pt
+paper suite,final_r50_s46,46,configs/train/final_r50.yaml,ours,52.47,66.97,final_r50_s46/last.pt
+paper suite,g2_pvs3_protocol,42,configs/train/g2_pvs3_protocol.yaml,pvs3,7.18,78.66,g2_pvs3_protocol/last.pt
+paper suite,g2_pvs3_protocol_s43,43,configs/train/g2_pvs3_protocol.yaml,pvs3,6.33,79.41,g2_pvs3_protocol_s43/last.pt
+paper suite,g2_pvs3_protocol_s44,44,configs/train/g2_pvs3_protocol.yaml,pvs3,7.47,71.01,g2_pvs3_protocol_s44/last.pt
+paper suite,g2_pvs3_protocol_s45,45,configs/train/g2_pvs3_protocol.yaml,pvs3,4.89,63.03,g2_pvs3_protocol_s45/last.pt
+paper suite,g2_pvs3_protocol_s46,46,configs/train/g2_pvs3_protocol.yaml,pvs3,5.77,75.09,g2_pvs3_protocol_s46/last.pt
+paper suite,mnv3_os16_aspp,42,configs/train/mnv3_os16_aspp.yaml,ours,52.72,66.62,mnv3_os16_aspp/last.pt
+paper suite,mnv3_os16_aspp_s43,43,configs/train/mnv3_os16_aspp.yaml,ours,51.78,63.93,mnv3_os16_aspp_s43/last.pt
+paper suite,mnv3_os16_aspp_s44,44,configs/train/mnv3_os16_aspp.yaml,ours,55.16,69.86,mnv3_os16_aspp_s44/last.pt
+paper suite,mnv3_os16_aspp_s45,45,configs/train/mnv3_os16_aspp.yaml,ours,52.82,66.05,mnv3_os16_aspp_s45/last.pt
+paper suite,mnv3_os16_aspp_s46,46,configs/train/mnv3_os16_aspp.yaml,ours,52.35,64.72,mnv3_os16_aspp_s46/last.pt
+paper suite,ps_b1_lraspp,42,configs/train/ps_b1_lraspp.yaml,ours,52.67,65.75,ps_b1_lraspp/last.pt
+paper suite,ps_b1_lraspp_pvs3,42,configs/train/ps_b1_lraspp_pvs3.yaml,pvs3,7.99,86.74,ps_b1_lraspp_pvs3/last.pt
+paper suite,ps_b1_lraspp_pvs3_s43,43,configs/train/ps_b1_lraspp_pvs3.yaml,pvs3,8.54,86.80,ps_b1_lraspp_pvs3_s43/last.pt
+paper suite,ps_b1_lraspp_pvs3_s44,44,configs/train/ps_b1_lraspp_pvs3.yaml,pvs3,8.06,86.37,ps_b1_lraspp_pvs3_s44/last.pt
+paper suite,ps_b1_lraspp_pvs3_s45,45,configs/train/ps_b1_lraspp_pvs3.yaml,pvs3,8.56,87.14,ps_b1_lraspp_pvs3_s45/last.pt
+paper suite,ps_b1_lraspp_pvs3_s46,46,configs/train/ps_b1_lraspp_pvs3.yaml,pvs3,7.87,86.87,ps_b1_lraspp_pvs3_s46/last.pt
+paper suite,ps_b1_lraspp_s43,43,configs/train/ps_b1_lraspp.yaml,ours,54.14,68.74,ps_b1_lraspp_s43/last.pt
+paper suite,ps_b1_lraspp_s44,44,configs/train/ps_b1_lraspp.yaml,ours,53.77,68.16,ps_b1_lraspp_s44/last.pt
+paper suite,ps_b1_lraspp_s45,45,configs/train/ps_b1_lraspp.yaml,ours,53.18,68.01,ps_b1_lraspp_s45/last.pt
+paper suite,ps_b1_lraspp_s46,46,configs/train/ps_b1_lraspp.yaml,ours,52.24,67.50,ps_b1_lraspp_s46/last.pt
+paper suite,ps_b2_segformer_b0,42,configs/train/ps_b2_segformer_b0.yaml,ours,48.90,63.11,ps_b2_segformer_b0/last.pt
+paper suite,ps_b2_segformer_b0_s43,43,configs/train/ps_b2_segformer_b0.yaml,ours,49.23,65.37,ps_b2_segformer_b0_s43/last.pt
+paper suite,ps_b2_segformer_b0_s44,44,configs/train/ps_b2_segformer_b0.yaml,ours,49.78,65.32,ps_b2_segformer_b0_s44/last.pt
+paper suite,ps_b2_segformer_b0_s45,45,configs/train/ps_b2_segformer_b0.yaml,ours,47.66,62.72,ps_b2_segformer_b0_s45/last.pt
+paper suite,ps_b2_segformer_b0_s46,46,configs/train/ps_b2_segformer_b0.yaml,ours,49.68,65.73,ps_b2_segformer_b0_s46/last.pt
+paper suite,ps_b3_unet_r18,42,configs/train/ps_b3_unet_r18.yaml,ours,50.26,64.28,ps_b3_unet_r18/last.pt
+paper suite,ps_b3_unet_r18_s43,43,configs/train/ps_b3_unet_r18.yaml,ours,49.90,63.21,ps_b3_unet_r18_s43/last.pt
+paper suite,ps_b3_unet_r18_s44,44,configs/train/ps_b3_unet_r18.yaml,ours,49.04,63.34,ps_b3_unet_r18_s44/last.pt
+paper suite,ps_b3_unet_r18_s45,45,configs/train/ps_b3_unet_r18.yaml,ours,48.72,62.81,ps_b3_unet_r18_s45/last.pt
+paper suite,ps_b3_unet_r18_s46,46,configs/train/ps_b3_unet_r18.yaml,ours,50.30,63.29,ps_b3_unet_r18_s46/last.pt
+paper suite,ps_b4_dlv3p_mnv2,42,configs/train/ps_b4_dlv3p_mnv2.yaml,ours,52.35,66.76,ps_b4_dlv3p_mnv2/last.pt
+paper suite,ps_b4_dlv3p_mnv2_pvs3,42,configs/train/ps_b4_dlv3p_mnv2_pvs3.yaml,pvs3,8.63,82.85,ps_b4_dlv3p_mnv2_pvs3/last.pt
+paper suite,ps_b4_dlv3p_mnv2_pvs3_s43,43,configs/train/ps_b4_dlv3p_mnv2_pvs3.yaml,pvs3,8.72,84.06,ps_b4_dlv3p_mnv2_pvs3_s43/last.pt
+paper suite,ps_b4_dlv3p_mnv2_pvs3_s44,44,configs/train/ps_b4_dlv3p_mnv2_pvs3.yaml,pvs3,8.41,84.01,ps_b4_dlv3p_mnv2_pvs3_s44/last.pt
+paper suite,ps_b4_dlv3p_mnv2_pvs3_s45,45,configs/train/ps_b4_dlv3p_mnv2_pvs3.yaml,pvs3,8.98,85.48,ps_b4_dlv3p_mnv2_pvs3_s45/last.pt
+paper suite,ps_b4_dlv3p_mnv2_pvs3_s46,46,configs/train/ps_b4_dlv3p_mnv2_pvs3.yaml,pvs3,8.75,85.03,ps_b4_dlv3p_mnv2_pvs3_s46/last.pt
+paper suite,ps_b4_dlv3p_mnv2_s43,43,configs/train/ps_b4_dlv3p_mnv2.yaml,ours,50.70,64.21,ps_b4_dlv3p_mnv2_s43/last.pt
+paper suite,ps_b4_dlv3p_mnv2_s44,44,configs/train/ps_b4_dlv3p_mnv2.yaml,ours,48.70,62.38,ps_b4_dlv3p_mnv2_s44/last.pt
+paper suite,ps_b4_dlv3p_mnv2_s45,45,configs/train/ps_b4_dlv3p_mnv2.yaml,ours,52.41,67.42,ps_b4_dlv3p_mnv2_s45/last.pt
+paper suite,ps_b4_dlv3p_mnv2_s46,46,configs/train/ps_b4_dlv3p_mnv2.yaml,ours,51.36,67.38,ps_b4_dlv3p_mnv2_s46/last.pt
+paper suite,ps_csb_b1,42,configs/train/ps_csb_b1.yaml,ours,41.09,53.40,ps_csb_b1/last.pt
+paper suite,ps_csb_b1_s43,43,configs/train/ps_csb_b1.yaml,ours,40.51,52.02,ps_csb_b1_s43/last.pt
+paper suite,ps_csb_b1_s44,44,configs/train/ps_csb_b1.yaml,ours,40.72,52.32,ps_csb_b1_s44/last.pt
+paper suite,ps_csb_b1_s45,45,configs/train/ps_csb_b1.yaml,ours,40.09,51.45,ps_csb_b1_s45/last.pt
+paper suite,ps_csb_b1_s46,46,configs/train/ps_csb_b1.yaml,ours,40.81,52.68,ps_csb_b1_s46/last.pt
+paper suite,ps_csb_b4,42,configs/train/ps_csb_b4.yaml,ours,46.06,61.05,ps_csb_b4/last.pt
+paper suite,ps_csb_b4_s43,43,configs/train/ps_csb_b4.yaml,ours,48.71,63.57,ps_csb_b4_s43/last.pt
+paper suite,ps_csb_b4_s44,44,configs/train/ps_csb_b4.yaml,ours,45.73,60.11,ps_csb_b4_s44/last.pt
+paper suite,ps_csb_b4_s45,45,configs/train/ps_csb_b4.yaml,ours,47.03,61.40,ps_csb_b4_s45/last.pt
+paper suite,ps_csb_b4_s46,46,configs/train/ps_csb_b4.yaml,ours,47.06,61.47,ps_csb_b4_s46/last.pt
+paper suite,ps_csb_e6,42,configs/train/ps_csb_e6.yaml,ours,47.38,62.97,ps_csb_e6/last.pt
+paper suite,ps_csb_e6_s43,43,configs/train/ps_csb_e6.yaml,ours,48.56,64.47,ps_csb_e6_s43/last.pt
+paper suite,ps_csb_e6_s44,44,configs/train/ps_csb_e6.yaml,ours,46.76,62.58,ps_csb_e6_s44/last.pt
+paper suite,ps_csb_e6_s45,45,configs/train/ps_csb_e6.yaml,ours,46.71,61.64,ps_csb_e6_s45/last.pt
+paper suite,ps_csb_e6_s46,46,configs/train/ps_csb_e6.yaml,ours,47.62,64.09,ps_csb_e6_s46/last.pt
+paper suite,ps_csb_g2,42,configs/train/ps_csb_g2.yaml,ours,47.83,63.10,ps_csb_g2/last.pt
+paper suite,ps_csb_g2_s43,43,configs/train/ps_csb_g2.yaml,ours,46.18,62.24,ps_csb_g2_s43/last.pt
+paper suite,ps_csb_g2_s44,44,configs/train/ps_csb_g2.yaml,ours,47.05,62.41,ps_csb_g2_s44/last.pt
+paper suite,ps_csb_g2_s45,45,configs/train/ps_csb_g2.yaml,ours,41.30,55.54,ps_csb_g2_s45/last.pt
+paper suite,ps_csb_g2_s46,46,configs/train/ps_csb_g2.yaml,ours,48.51,63.34,ps_csb_g2_s46/last.pt
+paper suite,ps_csb_r50,42,configs/train/ps_csb_r50.yaml,ours,46.65,61.17,ps_csb_r50/last.pt
+paper suite,ps_csb_r50_s43,43,configs/train/ps_csb_r50.yaml,ours,45.18,60.31,ps_csb_r50_s43/last.pt
+paper suite,ps_csb_r50_s44,44,configs/train/ps_csb_r50.yaml,ours,46.95,61.76,ps_csb_r50_s44/last.pt
+paper suite,ps_csb_r50_s45,45,configs/train/ps_csb_r50.yaml,ours,46.75,61.14,ps_csb_r50_s45/last.pt
+paper suite,ps_csb_r50_s46,46,configs/train/ps_csb_r50.yaml,ours,47.64,61.89,ps_csb_r50_s46/last.pt
+paper suite,pvs3_official_code,,"third_party/PV-S3 (official code, --unsup_weight 0)",pvs3,,80.88,8931_model_e30.pth (not released)

@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+outputs/
+data/
+third_party/PV-S3/upstream/
+*.pt
+*.pth
+*.onnx
+*.npz
+*.npy
+*.log
+events.out.tfevents.*

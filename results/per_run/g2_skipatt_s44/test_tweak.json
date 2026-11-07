@@ -1,0 +1,288 @@
+{
+  "checkpoint": "outputs\\checkpoints\\g2_skipatt_s44\\last.pt",
+  "checkpoint_epoch": 100,
+  "averaged_epochs": null,
+  "best_smoothed_val_mIoU_4": 0.5740926453066273,
+  "weights": "EMA",
+  "eval_resolution": "native",
+  "tta_flip": false,
+  "bg_threshold": null,
+  "infer_short": 448,
+  "logit_bias": null,
+  "amp_dtype_eval": "bf16",
+  "protocol": "ours",
+  "headline_mIoU_4": 0.5147853582996837,
+  "test_all": {
+    "n_images": 2289,
+    "mIoU_4": 0.5147853582996837,
+    "mIoU_5": 0.6053075600874417,
+    "mF1_4": 0.6520142913157938,
+    "pixel_acc": 0.9673227445144079,
+    "iou": {
+      "background": 0.9673963672384734,
+      "crack": 0.6915699753512502,
+      "contact": 0.5191708501043981,
+      "interconnect": 0.1807905637857193,
+      "corrosion": 0.6676100439573673
+    },
+    "f1": {
+      "background": 0.9834280304139777,
+      "crack": 0.8176664110009962,
+      "contact": 0.6834923801608231,
+      "interconnect": 0.3062195266975859,
+      "corrosion": 0.8006788474037698
+    },
+    "precision": {
+      "background": 0.9808705882369275,
+      "crack": 0.8481502102173406,
+      "contact": 0.7016805694958713,
+      "interconnect": 0.3010525998197267,
+      "corrosion": 0.7139187796920611
+    },
+    "recall": {
+      "background": 0.9859988435868392,
+      "crack": 0.7892978543195074,
+      "contact": 0.6662232756651416,
+      "interconnect": 0.31156690931090336,
+      "corrosion": 0.911443395020004
+    },
+    "confusion_matrix": [
+      [
+        211944707,
+        1638176,
+        1147877,
+        184156,
+        39400
+      ],
+      [
+        2497953,
+        10358925,
+        266437,
+        444,
+        469
+      ],
+      [
+        1450082,
+        216235,
+        3327678,
+        728,
+        116
+      ],
+      [
+        175718,
+        214,
+        448,
+        79825,
+        0
+      ],
+      [
+        9695,
+        0,
+        0,
+        0,
+        99783
+      ]
+    ],
+    "pvs3_protocol": {
+      "mIoU_4": 0.6564174796569664,
+      "mIoU_5_literal": 0.5251339837255731,
+      "pixel_acc": 0.7501432802715752,
+      "iou": {
+        "background": 0.0,
+        "crack": 0.7764917027824,
+        "contact": 0.6324311195342059,
+        "interconnect": 0.31014814843595195,
+        "corrosion": 0.9065989478753078
+      },
+      "precision": {
+        "background": 0.0,
+        "crack": 0.9795327333104248,
+        "contact": 0.9257531444016978,
+        "interconnect": 0.9855303282837636,
+        "corrosion": 0.9941714490674318
+      },
+      "recall": {
+        "background": 0.0,
+        "crack": 0.7892978543195074,
+        "contact": 0.6662232756651416,
+        "interconnect": 0.31156690931090336,
+        "corrosion": 0.911443395020004
+      }
+    },
+    "pvs3_protocol_count128": {
+      "mIoU_4": 0.6490202364276184,
+      "mIoU_5_literal": 0.5192161891420948,
+      "pixel_acc": 0.7501432802715752,
+      "iou": {
+        "background": 0.0,
+        "crack": 0.7764639400759484,
+        "contact": 0.6322525606996491,
+        "interconnect": 0.2807654970595684,
+        "corrosion": 0.9065989478753078
+      },
+      "precision": {
+        "background": 0.0,
+        "crack": 0.9794885536870744,
+        "contact": 0.9253705942271643,
+        "interconnect": 0.7395860356520773,
+        "corrosion": 0.9941714490674318
+      },
+      "recall": {
+        "background": 0.0,
+        "crack": 0.7892978543195074,
+        "contact": 0.6662232756651416,
+        "interconnect": 0.31156690931090336,
+        "corrosion": 0.911443395020004
+      }
+    }
+  },
+  "test_excluding_overlap": {
+    "n_images": 2224,
+    "n_excluded": 65,
+    "note": "test cells whose physical cell (incl. _output_ re-crops) is in train/val removed",
+    "mIoU_4": 0.5159006930515275,
+    "mIoU_5": 0.6060098151503364,
+    "mF1_4": 0.6529204509475603,
+    "pixel_acc": 0.966427723314779,
+    "iou": {
+      "background": 0.9664463035455715,
+      "crack": 0.6930801850437052,
+      "contact": 0.5220017651755716,
+      "interconnect": 0.18083930278604665,
+      "corrosion": 0.6676815192007869
+    },
+    "f1": {
+      "background": 0.9829368865074373,
+      "crack": 0.8187210401092894,
+      "contact": 0.6859410772304272,
+      "interconnect": 0.30628943728308894,
+      "corrosion": 0.8007302491674357
+    },
+    "precision": {
+      "background": 0.9803294100475233,
+      "crack": 0.8491795924976208,
+      "contact": 0.7030183509321422,
+      "interconnect": 0.3011877721348959,
+      "corrosion": 0.7140005151983514
+    },
+    "recall": {
+      "background": 0.9855582706710765,
+      "crack": 0.7903718173788095,
+      "contact": 0.6696737883893523,
+      "interconnect": 0.31156690931090336,
+      "corrosion": 0.911443395020004
+    },
+    "confusion_matrix": [
+      [
+        202566662,
+        1609693,
+        1135166,
+        184037,
+        39384
+      ],
+      [
+        2461146,
+        10279285,
+        264288,
+        444,
+        469
+      ],
+      [
+        1417999,
+        215768,
+        3313864,
+        728,
+        116
+      ],
+      [
+        175718,
+        214,
+        448,
+        79825,
+        0
+      ],
+      [
+        9695,
+        0,
+        0,
+        0,
+        99783
+      ]
+    ],
+    "pvs3_protocol": {
+      "mIoU_4": 0.6574685885225025,
+      "mIoU_5_literal": 0.525974870818002,
+      "pixel_acc": 0.7517966636080435,
+      "iou": {
+        "background": 0.0,
+        "crack": 0.7774606791576278,
+        "contact": 0.6356665786211224,
+        "interconnect": 0.31014814843595195,
+        "corrosion": 0.9065989478753078
+      },
+      "precision": {
+        "background": 0.0,
+        "crack": 0.9794210094893251,
+        "contact": 0.9260224668864919,
+        "interconnect": 0.9855303282837636,
+        "corrosion": 0.9941714490674318
+      },
+      "recall": {
+        "background": 0.0,
+        "crack": 0.7903718173788095,
+        "contact": 0.6696737883893523,
+        "interconnect": 0.31156690931090336,
+        "corrosion": 0.911443395020004
+      }
+    },
+    "pvs3_protocol_count128": {
+      "mIoU_4": 0.6500706282680031,
+      "mIoU_5_literal": 0.5200565026144025,
+      "pixel_acc": 0.7517966636080435,
+      "iou": {
+        "background": 0.0,
+        "crack": 0.7774326314952756,
+        "contact": 0.6354854366418605,
+        "interconnect": 0.2807654970595684,
+        "corrosion": 0.9065989478753078
+      },
+      "precision": {
+        "background": 0.0,
+        "crack": 0.9793764977499452,
+        "contact": 0.9256380991964998,
+        "interconnect": 0.7395860356520773,
+        "corrosion": 0.9941714490674318
+      },
+      "recall": {
+        "background": 0.0,
+        "crack": 0.7903718173788095,
+        "contact": 0.6696737883893523,
+        "interconnect": 0.31156690931090336,
+        "corrosion": 0.911443395020004
+      }
+    }
+  },
+  "efficiency": {
+    "inference_params_M": 3.428277,
+    "GMACs_thop_1x3x288x288": 0.796314208,
+    "GFLOPs_2xMACs_1x3x288x288": 1.592628416,
+    "GFLOPs_torch_counter_1x3x288x288": 1.565291328,
+    "FPS_bs1_fp32_288": 66.00732608759209,
+    "throughput_bs32_fp16_autocast_288_img_per_s": 2102.6671939258013,
+    "at_infer_resolution": {
+      "input": [
+        1,
+        3,
+        448,
+        448
+      ],
+      "scales": [
+        448
+      ],
+      "GFLOPs_2xMACs": 3.849178496,
+      "FPS_bs1_fp32": 151.8738614696161,
+      "throughput_bs32_fp16_img_per_s": 763.3013489402657
+    },
+    "gpu": "NVIDIA GeForce RTX 5060 Ti"
+  }
+}

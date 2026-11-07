@@ -1,0 +1,13 @@
+{
+  "model": "g2_aspp128",
+  "input": [
+    32,
+    3,
+    448,
+    448
+  ],
+  "plain_img_per_s": 754.6890006772015,
+  "tta_img_per_s": 238.38422575752827,
+  "forward_passes": 3,
+  "slowdown": 3.165851256638226
+}

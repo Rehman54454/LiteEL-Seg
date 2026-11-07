@@ -1,0 +1,8 @@
+﻿# B2: SegFormer-B0 (smp Segformer, ImageNet mit_b0 encoder). Paper suite, Phase 2.
+model:
+  name: smp_segformer
+  encoder: mit_b0
+  pretrained: true
+  in_chans: 3
+  num_classes: 5
+  pad_divisor: 32

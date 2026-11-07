@@ -1,0 +1,55 @@
+# Ablation stage 2 v2 = stage2_structure (+ strip conv, coordinate attention, LS context; same loss/data as
+# stage 1) with the fixes from diagnosis_report.md / protocol_report.md:
+#  - inference at the training scale (short side 299) for val and test; metrics at native mask resolution
+#  - multi-scale training: short side random in 0.6-1.5 x 299, then the 288 crop
+#  - monitored metric: 5-epoch smoothed mean IoU of crack + contact (interconnect/corrosion too noisy on val)
+#  - last.pt saved every epoch; best.pt and last.pt both tested; headline = our protocol, PV-S3 secondary
+run_name: stage2_structure_v2
+model_config: configs/model/stage2_structure.yaml
+
+train:
+  batch_size: 16
+  num_workers: 8
+  prefetch_factor: 4
+  max_epochs: 200
+  amp_dtype: bf16
+  lr: 1.0e-3
+  encoder_lr_mult: 1.0
+  weight_decay: 1.0e-2
+  warmup_epochs: 5
+  min_lr: 1.0e-6
+  grad_clip: 1.0
+  ema_decay: 0.999
+  keep_last: 5
+  save_last: true
+  subset: null
+  val_subset: null
+  deterministic: false
+
+eval:
+  mode: native
+  infer_short: 299
+  tta_flip: false
+  smooth_window: 5
+  monitor_classes: [1, 2]   # crack, contact; all classes and mIoU_4 are still logged
+  protocol: ours            # headline; the PV-S3 protocol is written to test_results*.json as well
+  test_last: true
+
+early_stopping:
+  patience: 30
+  min_delta: 0.0
+
+loss:
+  class_weights: {mode: effective_number, beta: 0.9999999, max_weight: 50.0}
+  weights: {ce: 1.0, dice: 1.0, focal: 0.0, skeleton_recall: 0.0, boundary: 0.0, deep_supervision: 0.0}
+  dice_include_background: false
+  focal_gamma: 2.0
+  skeleton: {class_id: 1, tube_iters: 1}
+  edge_kernel: 3
+
+augment:
+  scale_range: [0.6, 1.5]
+  copy_paste: {enabled: false, p: 0.0}
+
+sampler:
+  enabled: false

@@ -1,0 +1,8 @@
+﻿# B3: U-Net with an ImageNet ResNet-18 encoder (smp). Paper suite, Phase 2.
+model:
+  name: smp_unet
+  encoder: resnet18
+  pretrained: true
+  in_chans: 3
+  num_classes: 5
+  pad_divisor: 32

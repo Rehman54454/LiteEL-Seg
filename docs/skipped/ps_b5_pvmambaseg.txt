@@ -1,0 +1,34 @@
+B5 PV-MambaSeg: SKIPPED (pre-registered conditional baseline). Decided 2026-11-01, before any Phase-2 training.
+
+Source examined
+- Official repository github.com/Taraseu/PV-MambaSeg, branch `main`, downloaded as a zip on 2026-11-01.
+- It is kept unmodified and never executed, at external/_dl/pvm/PV-MambaSeg-main/.
+- Its full content is these 10 files:
+  .gitignore, README.md, train.py, test.py, pvman_t_ucfel.py, configs/pvman_t_ucfel.py, configs/pvman_t_pscde.py,
+  datasets/ucfel.py, datasets/pscde.py, models/segman_decoder.py
+
+Why the model cannot be built from the released code
+(These are independent of Windows; WSL2 would not change any of them, so WSL2 was not installed.)
+
+1. The proposed network is not in the repository.
+   - configs/pvman_t_ucfel.py builds `backbone.type='SegMANEncoder_t'` and `decode_head.type='PVMANDecoder'`.
+   - Neither class is defined anywhere in the repo.
+   - models/segman_decoder.py only defines `SegMANDecoder`, the decoder of the earlier SegMAN model (`@HEADS.register_module() class SegMANDecoder(BaseDecodeHead)`).
+   - The paper's OLS (Omni-Local Scan) and GLVSS / DWAG modules do not appear in any file.
+2. The training code is not a segmentation trainer.
+   - train.py is the unmodified timm ImageNet *classification* script. Its header reads: "ImageNet Training Script ... Hacked together by / Copyright 2020 Ross Wightman".
+   - The config is an mmsegmentation 0.x config whose `_base_` files (`../../_base_/models/segman.py`, `datasets/ucfel.py`, `default_runtime.py`, `schedules/schedule_60k_adamw.py`) are missing.
+3. The pretrained encoder weights (`pretrained/SegMAN_Encoder_t.pth.tar`) are not provided.
+4. Even the part that is present cannot run on this machine. segman_decoder.py imports:
+   - `natten` with the legacy functional API (`natten2dqkrpb`, `natten2dav`), which was removed in current NATTEN releases;
+   - a compiled `selective_scan_cuda_oflex` extension;
+   - `csm_triton`, which is not included;
+   - mmcv-full 1.x / mmseg 0.x.
+   The GPU (RTX 5060 Ti, sm_120) needs PyTorch >= 2.7 with CUDA 12.8, which the legacy NATTEN / mmcv-full 1.x stack does not support.
+
+Consequence
+- PV-MambaSeg is not trained.
+- The paper cites its published UCF-EL numbers only as a reference, from its README:
+  - mIoU 61.81 is the mean over 5 classes INCLUDING background. The equivalent mIoU_4 = mean(78.44, 41.62, 17.50, 74.51) = 53.02.
+  - Its split is an 8:1:1 split of its own, not the official UCF-EL split, so the numbers are not directly comparable.
+  - Reported cost: 2.77 M params, 0.78 GFLOPs (input size not stated in the README).

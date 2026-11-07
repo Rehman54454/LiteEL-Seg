@@ -1,0 +1,73 @@
+[
+  {
+    "run": "e1_lowweight",
+    "time": "2026-10-25T15:29:50",
+    "overrides": []
+  },
+  {
+    "run": "e2_res448",
+    "time": "2026-10-25T16:28:31",
+    "overrides": []
+  },
+  {
+    "run": "e3_medium",
+    "time": "2026-10-25T17:40:25",
+    "e1_lowweight": 0.5107031138224272,
+    "e2_res448": 0.5421905047277592,
+    "resolution": "448",
+    "overrides": [
+      "data.resize_short=448",
+      "data.crop_size=416",
+      "eval.infer_short=448"
+    ]
+  },
+  {
+    "run": "e4_losses",
+    "time": "2026-10-25T19:36:14",
+    "scores": {
+      "e1_lowweight": 0.5107031138224272,
+      "e2_res448": 0.5421905047277592,
+      "e3_medium": 0.5504376700397442
+    },
+    "winner": "e3_medium",
+    "overrides": [
+      "model.encoder=mobilenetv4_conv_medium",
+      "data.resize_short=448",
+      "data.crop_size=416",
+      "eval.infer_short=448"
+    ]
+  },
+  {
+    "run": "e2_res448",
+    "time": "2026-10-25T22:11:38",
+    "overrides": []
+  },
+  {
+    "run": "e3_medium",
+    "time": "2026-10-25T22:13:20",
+    "e1_lowweight": 0.5107031138224272,
+    "e2_res448": 0.5421905047277592,
+    "resolution": "448",
+    "overrides": [
+      "data.resize_short=448",
+      "data.crop_size=416",
+      "eval.infer_short=448"
+    ]
+  },
+  {
+    "run": "e4_losses",
+    "time": "2026-10-25T22:15:31",
+    "scores": {
+      "e1_lowweight": 0.5107031138224272,
+      "e2_res448": 0.5421905047277592,
+      "e3_medium": 0.5504376700397442
+    },
+    "winner": "e3_medium",
+    "overrides": [
+      "model.encoder=mobilenetv4_conv_medium",
+      "data.resize_short=448",
+      "data.crop_size=416",
+      "eval.infer_short=448"
+    ]
+  }
+]

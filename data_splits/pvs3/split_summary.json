@@ -1,0 +1,32 @@
+{
+  "pvs3_lists": {
+    "train": 13070,
+    "val": 3257
+  },
+  "train": {
+    "with_mask": 8931,
+    "dropped_no_mask": 4139,
+    "from_ucf_train": 7162,
+    "from_ucf_test": 1769,
+    "images_with_class": {
+      "1": 3554,
+      "2": 7708,
+      "3": 201,
+      "4": 51
+    },
+    "images_with_ignore": 283
+  },
+  "val": {
+    "with_mask": 2202,
+    "dropped_no_mask": 1055,
+    "from_ucf_train": 1765,
+    "from_ucf_test": 437,
+    "images_with_class": {
+      "1": 886,
+      "2": 1893,
+      "3": 46,
+      "4": 15
+    },
+    "images_with_ignore": 65
+  }
+}

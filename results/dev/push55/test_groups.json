@@ -1,0 +1,35 @@
+{
+  "final_e6": [
+    "final_e6",
+    "final_e6_s43",
+    "final_e6_s44"
+  ],
+  "A3: final_e6 + flip TTA (h+v)": [
+    "A3_tta_final_e6",
+    "A3_tta_final_e6_s43",
+    "A3_tta_final_e6_s44"
+  ],
+  "A1: soup uniform": [
+    "A1_soup_uniform"
+  ],
+  "A1: soup uniform_bn": [
+    "A1_soup_uniform_bn"
+  ],
+  "A1: soup greedy": [
+    "A1_soup_greedy"
+  ],
+  "B: lovasz_ft (seed 42)": [
+    "lovasz_ft"
+  ],
+  "B: long200 (seed 42)": [
+    "long200"
+  ],
+  "B: inter_cap20 (seed 42)": [
+    "inter_cap20"
+  ],
+  "FINAL: final_e6, 3 seeds": [
+    "FINAL_s42",
+    "FINAL_s43",
+    "FINAL_s44"
+  ]
+}

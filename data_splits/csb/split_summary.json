@@ -1,0 +1,79 @@
+{
+  "train": {
+    "images": 2212,
+    "originals": 553,
+    "modules": 387,
+    "pixel_pct": {
+      "background": 99.04709690087095,
+      "crack": 0.20920958700059336,
+      "gridline": 0.5613171817165602,
+      "inactive": 0.18237633041188686
+    },
+    "images_with_class": {
+      "background": 2212,
+      "crack": 960,
+      "gridline": 1328,
+      "inactive": 224
+    },
+    "size_min": [
+      512,
+      512
+    ],
+    "size_max": [
+      512,
+      512
+    ]
+  },
+  "val": {
+    "images": 70,
+    "originals": 70,
+    "modules": 69,
+    "pixel_pct": {
+      "background": 98.86155809674945,
+      "crack": 0.31474522181919645,
+      "gridline": 0.5735179356166294,
+      "inactive": 0.25017874581473215
+    },
+    "images_with_class": {
+      "background": 70,
+      "crack": 29,
+      "gridline": 44,
+      "inactive": 8
+    },
+    "size_min": [
+      512,
+      512
+    ],
+    "size_max": [
+      512,
+      512
+    ]
+  },
+  "test": {
+    "images": 72,
+    "originals": 72,
+    "modules": 69,
+    "pixel_pct": {
+      "background": 98.60814412434895,
+      "crack": 0.38281016879611546,
+      "gridline": 0.6382889217800565,
+      "inactive": 0.3707567850748698
+    },
+    "images_with_class": {
+      "background": 72,
+      "crack": 38,
+      "gridline": 44,
+      "inactive": 9
+    },
+    "size_min": [
+      512,
+      512
+    ],
+    "size_max": [
+      512,
+      512
+    ]
+  },
+  "test_modules_also_in_train": 36,
+  "test_cells_also_in_train": 0
+}

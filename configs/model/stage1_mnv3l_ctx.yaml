@@ -1,0 +1,22 @@
+# stage1_mnv3l + LightContextBlock at the bottleneck (E9).
+# Stage-1 plain decoder on mobilenetv3_large_100 (3.17 M params in total; 0.94 GFLOPs at 288, 2.28 at 448).
+model:
+  name: liteel_seg
+  encoder: mobilenetv3_large_100
+  pretrained: true
+  in_chans: 3
+  num_classes: 5
+  decoder_channels: [48, 64, 96, 128]
+  n_refine: 1
+  use_strip: false
+  strip_kernel: 11
+  use_coord_att: false
+  use_context: true
+  context_kernel: 7
+  context_depth: 1
+  context_groups: 8
+  use_boundary_head: false
+  use_deep_supervision: false
+  head_dropout: 0.1
+  pad_divisor: 32
+  pad_mode: constant

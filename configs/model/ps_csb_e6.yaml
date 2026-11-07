@@ -1,0 +1,25 @@
+# ps_csb_e6: Phase 4 (CSB dataset_20221008). Copy of configs/model/stage1_mnv3l.yaml with num_classes 4.
+model:
+  name: liteel_seg
+  encoder: mobilenetv3_large_100
+  pretrained: true
+  in_chans: 3
+  num_classes: 4
+  decoder_channels:
+  - 48
+  - 64
+  - 96
+  - 128
+  n_refine: 1
+  use_strip: false
+  strip_kernel: 11
+  use_coord_att: false
+  use_context: false
+  context_kernel: 7
+  context_depth: 1
+  context_groups: 8
+  use_boundary_head: false
+  use_deep_supervision: false
+  head_dropout: 0.1
+  pad_divisor: 32
+  pad_mode: constant

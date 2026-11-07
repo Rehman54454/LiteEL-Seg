@@ -1,0 +1,13 @@
+{
+  "model": "mnv3_os16_aspp",
+  "input": [
+    32,
+    3,
+    448,
+    448
+  ],
+  "plain_img_per_s": 767.9687528890524,
+  "tta_img_per_s": 242.19813578554945,
+  "forward_passes": 3,
+  "slowdown": 3.1708285053401
+}

@@ -1,0 +1,246 @@
+{
+  "checkpoint": "outputs\\paper_suite\\checkpoints\\ps_csb_r50_s45\\last.pt",
+  "checkpoint_epoch": 100,
+  "averaged_epochs": null,
+  "best_smoothed_val_mIoU_4": 0.3466059533330687,
+  "weights": "EMA",
+  "eval_resolution": "native",
+  "tta_flip": false,
+  "bg_threshold": null,
+  "infer_short": 448,
+  "logit_bias": null,
+  "amp_dtype_eval": "bf16",
+  "protocol": "ours",
+  "headline_mIoU_4": 0.467491102318698,
+  "test_all": {
+    "n_images": 72,
+    "mIoU_4": 0.467491102318698,
+    "mIoU_5": 0.5980787236500708,
+    "mF1_4": 0.6261650874381023,
+    "pixel_acc": 0.9890808529324002,
+    "iou": {
+      "background": 0.9898415876441894,
+      "crack": 0.38593471958830067,
+      "gridline": 0.3585595768730406,
+      "inactive": 0.6579790104947526
+    },
+    "f1": {
+      "background": 0.9948948637826807,
+      "crack": 0.5569305886253353,
+      "gridline": 0.5278525623415461,
+      "inactive": 0.7937121113474254
+    },
+    "precision": {
+      "background": 0.9957925813551703,
+      "crack": 0.49332564447576943,
+      "gridline": 0.5006215896317361,
+      "inactive": 0.8037242147210502
+    },
+    "recall": {
+      "background": 0.9939987633561406,
+      "crack": 0.6393644554551368,
+      "gridline": 0.55821636383256,
+      "inactive": 0.7839463831489897
+    },
+    "confusion_matrix": [
+      [
+        18499971,
+        40849,
+        66793,
+        4051
+      ],
+      [
+        16848,
+        46196,
+        278,
+        8931
+      ],
+      [
+        51935,
+        873,
+        67250,
+        415
+      ],
+      [
+        9383,
+        5724,
+        12,
+        54859
+      ]
+    ],
+    "pvs3_protocol": {
+      "mIoU_4": 0.6114430451656006,
+      "mIoU_5_literal": 0.4585822838742004,
+      "pixel_acc": 0.6406640172970339,
+      "iou": {
+        "background": 0.0,
+        "crack": 0.5858719086873811,
+        "gridline": 0.5568758642961834,
+        "inactive": 0.6915813625132369
+      },
+      "precision": {
+        "background": 0.0,
+        "crack": 0.8750402515485007,
+        "gridline": 0.9957062481492449,
+        "inactive": 0.8544350128494665
+      },
+      "recall": {
+        "background": 0.0,
+        "crack": 0.6393644554551368,
+        "gridline": 0.55821636383256,
+        "inactive": 0.7839463831489897
+      }
+    },
+    "pvs3_protocol_count128": {
+      "mIoU_4": 0.6114430451656006,
+      "mIoU_5_literal": 0.4585822838742004,
+      "pixel_acc": 0.6406640172970339,
+      "iou": {
+        "background": 0.0,
+        "crack": 0.5858719086873811,
+        "gridline": 0.5568758642961834,
+        "inactive": 0.6915813625132369
+      },
+      "precision": {
+        "background": 0.0,
+        "crack": 0.8750402515485007,
+        "gridline": 0.9957062481492449,
+        "inactive": 0.8544350128494665
+      },
+      "recall": {
+        "background": 0.0,
+        "crack": 0.6393644554551368,
+        "gridline": 0.55821636383256,
+        "inactive": 0.7839463831489897
+      }
+    }
+  },
+  "test_excluding_overlap": {
+    "n_images": 72,
+    "n_excluded": 0,
+    "note": "test cells whose physical cell (incl. _output_ re-crops) is in train/val removed",
+    "mIoU_4": 0.467491102318698,
+    "mIoU_5": 0.5980787236500708,
+    "mF1_4": 0.6261650874381023,
+    "pixel_acc": 0.9890808529324002,
+    "iou": {
+      "background": 0.9898415876441894,
+      "crack": 0.38593471958830067,
+      "gridline": 0.3585595768730406,
+      "inactive": 0.6579790104947526
+    },
+    "f1": {
+      "background": 0.9948948637826807,
+      "crack": 0.5569305886253353,
+      "gridline": 0.5278525623415461,
+      "inactive": 0.7937121113474254
+    },
+    "precision": {
+      "background": 0.9957925813551703,
+      "crack": 0.49332564447576943,
+      "gridline": 0.5006215896317361,
+      "inactive": 0.8037242147210502
+    },
+    "recall": {
+      "background": 0.9939987633561406,
+      "crack": 0.6393644554551368,
+      "gridline": 0.55821636383256,
+      "inactive": 0.7839463831489897
+    },
+    "confusion_matrix": [
+      [
+        18499971,
+        40849,
+        66793,
+        4051
+      ],
+      [
+        16848,
+        46196,
+        278,
+        8931
+      ],
+      [
+        51935,
+        873,
+        67250,
+        415
+      ],
+      [
+        9383,
+        5724,
+        12,
+        54859
+      ]
+    ],
+    "pvs3_protocol": {
+      "mIoU_4": 0.6114430451656006,
+      "mIoU_5_literal": 0.4585822838742004,
+      "pixel_acc": 0.6406640172970339,
+      "iou": {
+        "background": 0.0,
+        "crack": 0.5858719086873811,
+        "gridline": 0.5568758642961834,
+        "inactive": 0.6915813625132369
+      },
+      "precision": {
+        "background": 0.0,
+        "crack": 0.8750402515485007,
+        "gridline": 0.9957062481492449,
+        "inactive": 0.8544350128494665
+      },
+      "recall": {
+        "background": 0.0,
+        "crack": 0.6393644554551368,
+        "gridline": 0.55821636383256,
+        "inactive": 0.7839463831489897
+      }
+    },
+    "pvs3_protocol_count128": {
+      "mIoU_4": 0.6114430451656006,
+      "mIoU_5_literal": 0.4585822838742004,
+      "pixel_acc": 0.6406640172970339,
+      "iou": {
+        "background": 0.0,
+        "crack": 0.5858719086873811,
+        "gridline": 0.5568758642961834,
+        "inactive": 0.6915813625132369
+      },
+      "precision": {
+        "background": 0.0,
+        "crack": 0.8750402515485007,
+        "gridline": 0.9957062481492449,
+        "inactive": 0.8544350128494665
+      },
+      "recall": {
+        "background": 0.0,
+        "crack": 0.6393644554551368,
+        "gridline": 0.55821636383256,
+        "inactive": 0.7839463831489897
+      }
+    }
+  },
+  "efficiency": {
+    "inference_params_M": 26.678356,
+    "GMACs_thop_1x3x288x288": 11.683687424,
+    "GFLOPs_2xMACs_1x3x288x288": 23.367374848,
+    "GFLOPs_torch_counter_1x3x288x288": 23.145078784,
+    "FPS_bs1_fp32_288": 99.51019093800558,
+    "throughput_bs32_fp16_autocast_288_img_per_s": 618.8592721723223,
+    "at_infer_resolution": {
+      "input": [
+        1,
+        3,
+        448,
+        448
+      ],
+      "scales": [
+        448
+      ],
+      "GFLOPs_2xMACs": 56.541779968,
+      "FPS_bs1_fp32": 155.2669057505729,
+      "throughput_bs32_fp16_img_per_s": 253.8233731979069
+    },
+    "gpu": "NVIDIA GeForce RTX 5060 Ti"
+  }
+}

@@ -1,0 +1,62 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "LiteEL-Seg: lightweight semantic segmentation of electroluminescence images of solar cells"
+type: software
+license: MIT
+authors:
+  - family-names: "Zafar"
+    given-names: "Muhammad Abdul Rehman"
+    affiliation: "Department of Computer Engineering, Capital University of Science and Technology (CUST), Islamabad, Pakistan"
+# PLACEHOLDER: replace <username> with the GitHub account once the repository is published.
+repository-code: "https://github.com/<username>/Paper-code"
+version: "1.0.0"
+date-released: "2026-11-07"
+keywords: [photovoltaics, electroluminescence, semantic segmentation, lightweight, UCF-EL]
+references:
+  - type: article
+    title: "Automated Defect Detection and Localization in Photovoltaic Cells Using Semantic Segmentation of Electroluminescence Images"
+    authors:
+      - family-names: "Fioresi"
+        given-names: "Joseph"
+      - family-names: "Colvin"
+        given-names: "Dylan J."
+      - family-names: "Frota"
+        given-names: "Rafaela"
+      - family-names: "Gupta"
+        given-names: "Rohit"
+      - family-names: "Li"
+        given-names: "Mengjie"
+      - family-names: "Seigneur"
+        given-names: "Hubert P."
+      - family-names: "Vyas"
+        given-names: "Shruti"
+      - family-names: "Oliveira"
+        given-names: "Sofia"
+      - family-names: "Shah"
+        given-names: "Mubarak"
+      - family-names: "Davis"
+        given-names: "Kristopher O."
+    journal: "IEEE Journal of Photovoltaics"
+    year: 2022
+    volume: 12
+    issue: 1
+    start: 53
+    end: 61
+    doi: "10.1109/JPHOTOV.2021.3131059"
+    notes: "UCF-EL-Defect dataset"
+  - type: article
+    title: "A benchmark dataset for defect detection and classification in electroluminescence images of PV modules using semantic segmentation"
+    authors:
+      - family-names: "Pratt"
+        given-names: "Lawrence"
+      - family-names: "Mattheus"
+        given-names: "Jana"
+      - family-names: "Klein"
+        given-names: "Richard"
+    journal: "Systems and Soft Computing"
+    year: 2023
+    volume: 5
+    start: 200048
+    publisher:
+      name: "Elsevier"
+    notes: "CSB dataset (dataset_20221008)"

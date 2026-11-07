@@ -1,0 +1,70 @@
+{
+  "train": {
+    "images": 8587,
+    "modules": 328,
+    "pixel_pct": {
+      "background": 88.2744365809179,
+      "crack": 5.469433734040039,
+      "contact": 2.0718380184636027,
+      "interconnect": 0.08590645638453084,
+      "corrosion": 0.05476881967393106,
+      "ignore(128)": 4.043616390520008
+    },
+    "images_with_class": {
+      "background": 8587,
+      "crack": 3366,
+      "contact": 7250,
+      "interconnect": 168,
+      "corrosion": 49,
+      "ignore(128)": 422
+    }
+  },
+  "val": {
+    "images": 975,
+    "modules": 30,
+    "pixel_pct": {
+      "background": 83.96767712590149,
+      "crack": 3.9459627945043683,
+      "contact": 1.0391439251187613,
+      "interconnect": 0.10969056013215632,
+      "corrosion": 0.009528343637751818,
+      "ignore(128)": 10.927997250705479
+    },
+    "images_with_class": {
+      "background": 975,
+      "crack": 422,
+      "contact": 802,
+      "interconnect": 35,
+      "corrosion": 6,
+      "ignore(128)": 96
+    }
+  },
+  "test": {
+    "images": 2289,
+    "modules": 299,
+    "pixel_pct": {
+      "background": 91.93895316205372,
+      "crack": 5.613415007587538,
+      "contact": 2.1363621694993054,
+      "interconnect": 0.10958244492696753,
+      "corrosion": 0.04682526455656428,
+      "ignore(128)": 0.154861951375899
+    },
+    "images_with_class": {
+      "background": 2289,
+      "crack": 918,
+      "contact": 1984,
+      "interconnect": 44,
+      "corrosion": 12,
+      "ignore(128)": 55
+    }
+  },
+  "checks": {
+    "train_val_module_overlap": 0,
+    "train_val_image_overlap": 0,
+    "test_modules_also_in_train_or_val": "295/299",
+    "test_images_from_modules_in_train_or_val": 2285,
+    "test_images_whose_physical_cell_is_in_train_or_val": 65,
+    "val_fraction_of_official_train": 0.1019661158753399
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "model": "eff_b1",
+  "input": [
+    32,
+    3,
+    448,
+    448
+  ],
+  "plain_img_per_s": 569.2423960065099,
+  "tta_img_per_s": 181.99111059817153,
+  "forward_passes": 3,
+  "slowdown": 3.1278582461281443
+}

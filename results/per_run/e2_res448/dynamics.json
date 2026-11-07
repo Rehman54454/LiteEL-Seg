@@ -1,0 +1,38 @@
+{
+  "run": "e2_res448",
+  "epochs_run": 100,
+  "window": 5,
+  "stopped_best_epoch": 76,
+  "val_iou_std_last_30": {
+    "crack": 0.3570003980650812,
+    "contact": 0.22261434681472894,
+    "interconnect": 0.42542373444988724,
+    "corrosion": 0.8026152737581942
+  },
+  "monitors": {
+    "mIoU_4 (crack, contact, interconnect, corrosion)": {
+      "best_raw_epoch": 31,
+      "best_raw": 38.815691298307456,
+      "best_smoothed_epoch": 34,
+      "best_smoothed": 36.7912871590615,
+      "would_stop_at": 64,
+      "mIoU_4_at_best_smoothed_epoch": 36.134922221296506
+    },
+    "mIoU_3 without corrosion (crack, contact, interconnect)": {
+      "best_raw_epoch": 78,
+      "best_raw": 42.43699116042383,
+      "best_smoothed_epoch": 78,
+      "best_smoothed": 42.308390802831205,
+      "would_stop_at": null,
+      "mIoU_4_at_best_smoothed_epoch": 31.92943515177299
+    },
+    "crack + contact only": {
+      "best_raw_epoch": 74,
+      "best_raw": 54.6275666465788,
+      "best_smoothed_epoch": 76,
+      "best_smoothed": 54.54427746267252,
+      "would_stop_at": null,
+      "mIoU_4_at_best_smoothed_epoch": 31.83546513320405
+    }
+  }
+}

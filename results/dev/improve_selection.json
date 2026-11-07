@@ -1,0 +1,10 @@
+{
+  "val_scores_crack_contact_interconnect_last5": {
+    "final_e6": 0.45755476225033986,
+    "e8_kd": 0.4612980840151367,
+    "e9_context": 0.45022977372555706
+  },
+  "winner": "e8_kd",
+  "clear_margin": 0.005,
+  "both_win_clearly": false
+}

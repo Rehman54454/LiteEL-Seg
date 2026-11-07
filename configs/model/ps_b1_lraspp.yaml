@@ -1,0 +1,7 @@
+﻿# B1: torchvision LR-ASPP MobileNetV3-Large (ImageNet backbone; head from scratch). Paper suite, Phase 2.
+model:
+  name: tv_lraspp_mnv3l
+  pretrained: true
+  in_chans: 3
+  num_classes: 5
+  pad_divisor: 32

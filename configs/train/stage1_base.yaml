@@ -1,0 +1,45 @@
+# Ablation stage 1: encoder + plain decoder; loss = class-weighted CE + Dice. No copy-paste, no sampler.
+# Merged on top of configs/default.yaml; the model section comes from model_config.
+run_name: stage1_base
+model_config: configs/model/stage1_base.yaml
+
+train:
+  batch_size: 16            # ~0.7 GB at 288x288; 537 iterations/epoch on 8,587 images
+  num_workers: 8            # Ryzen 7 7700: 8 cores / 16 threads
+  prefetch_factor: 4
+  max_epochs: 200
+  amp_dtype: bf16           # bf16 | fp16 | fp32  (bf16: fp32 range, no loss scaling needed)
+  lr: 1.0e-3                # AdamW peak LR (per-iteration warm-up + cosine)
+  encoder_lr_mult: 1.0      # encoder LR = lr * mult
+  weight_decay: 1.0e-2      # not applied to norm/bias parameters
+  warmup_epochs: 5
+  min_lr: 1.0e-6
+  grad_clip: 1.0            # max global grad-norm
+  ema_decay: 0.999          # validation/test use EMA weights
+  keep_last: 5              # epoch checkpoints kept (best.pt always kept)
+  subset: null              # int -> train on a seeded random subset (debug)
+  val_subset: null
+  deterministic: true
+
+eval:
+  mode: native              # validation at native resolution (padded to /32 with ignore)
+  tta_flip: false
+  smooth_window: 3          # monitored metric = mean val mIoU_4 of the last 3 epochs
+
+early_stopping:
+  patience: 30
+  min_delta: 0.0
+
+loss:
+  class_weights: {mode: effective_number, beta: 0.9999999, max_weight: 50.0}
+  weights: {ce: 1.0, dice: 1.0, focal: 0.0, skeleton_recall: 0.0, boundary: 0.0, deep_supervision: 0.0}
+  dice_include_background: false
+  focal_gamma: 2.0
+  skeleton: {class_id: 1, tube_iters: 1}
+  edge_kernel: 3
+
+augment:
+  copy_paste: {enabled: false, p: 0.0}
+
+sampler:
+  enabled: false

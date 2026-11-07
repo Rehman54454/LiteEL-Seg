@@ -1,0 +1,8 @@
+# ps_csb_r50: Phase 4 (CSB dataset_20221008). Copy of configs/model/deeplabv3plus_r50.yaml with num_classes 4.
+model:
+  name: smp_deeplabv3plus
+  encoder: resnet50
+  pretrained: true
+  in_chans: 3
+  num_classes: 4
+  pad_divisor: 32

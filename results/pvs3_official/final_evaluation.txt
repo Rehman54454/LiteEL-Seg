@@ -1,0 +1,11 @@
+# Final evaluation printed by the official PV-S3 code after epoch 30 (extracted from the console log; values as printed)
+val_loss : 0.1703
+Pixel_Accuracy : 0.9505
+Mean_IoU : 0.6471
+Mean_Precision : 0.7433
+Mean_Recall : 0.6856
+Mean_F1 : 0.4196
+Class_IoU : {0: 0.0, 1: 0.944, 2: 0.8164, 3: 0.5283, 4: 0.9465}
+Class_Prec : {0: tensor(0.), 1: tensor(0.9727), 2: tensor(0.8840), 3: tensor(0.8955), 4: tensor(0.9645)}
+Class_Recall : {0: tensor(0.), 1: tensor(0.9697), 2: tensor(0.9143), 3: tensor(0.5631), 4: tensor(0.9807)}
+Class_F1 : {0: tensor(nan), 1: tensor(0.9712), 2: tensor(0.8989), 3: tensor(0.6914), 4: tensor(0.9725)}

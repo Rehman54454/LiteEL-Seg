@@ -1,0 +1,65 @@
+# Ablation stage 3 v2 = stage3_full (stage 2 + Skeleton Recall (crack), boundary loss (edge head), deep
+# supervision, rare-class copy-paste and class-aware sampler) with the same fixes as stage2_structure_v2:
+#  - inference at the training scale (short side 299) for val and test; metrics at native mask resolution
+#  - multi-scale training: short side random in 0.6-1.5 x 299, then the 288 crop
+#  - monitored metric: 5-epoch smoothed mean IoU of crack + contact
+#  - last.pt saved every epoch; best.pt and last.pt both tested; headline = our protocol, PV-S3 secondary
+run_name: stage3_full_v2
+model_config: configs/model/stage3_full.yaml
+
+train:
+  batch_size: 16
+  num_workers: 8
+  prefetch_factor: 4
+  max_epochs: 200
+  amp_dtype: bf16
+  lr: 1.0e-3
+  encoder_lr_mult: 1.0
+  weight_decay: 1.0e-2
+  warmup_epochs: 5
+  min_lr: 1.0e-6
+  grad_clip: 1.0
+  ema_decay: 0.999
+  keep_last: 5
+  save_last: true
+  subset: null
+  val_subset: null
+  deterministic: false
+
+eval:
+  mode: native
+  infer_short: 299
+  tta_flip: false
+  smooth_window: 5
+  monitor_classes: [1, 2]   # crack, contact
+  protocol: ours
+  test_last: true
+
+early_stopping:
+  patience: 30
+  min_delta: 0.0
+
+loss:
+  class_weights: {mode: effective_number, beta: 0.9999999, max_weight: 50.0}
+  weights: {ce: 1.0, dice: 1.0, focal: 0.0, skeleton_recall: 1.0, boundary: 0.5, deep_supervision: 0.4}
+  dice_include_background: false
+  focal_gamma: 2.0
+  skeleton: {class_id: 1, tube_iters: 1}
+  edge_kernel: 3
+
+augment:
+  scale_range: [0.6, 1.5]
+  copy_paste:
+    enabled: true
+    p: 0.5
+    classes: [3, 4]
+    max_pastes: 2
+    mirror_p: 0.5
+    max_shift: 0.05
+    align_busbars: true
+    match_intensity: true
+
+sampler:
+  enabled: true
+  rare_classes: [3, 4]
+  rare_weight: 5.0

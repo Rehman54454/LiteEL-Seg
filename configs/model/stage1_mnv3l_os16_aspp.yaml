@@ -1,0 +1,27 @@
+# stage1_mnv3l_aspp with the encoder at output stride 16 (last stage dilated, timm output_stride=16) and ASPP
+# rates 6/12/18 at stride 16. ASPP channels reduced to the smallest setting (64): 3.43 M params,
+# 3.85 GFLOPs @448 (128 -> 4.30, 96 -> 4.08; budget 3.8 cannot be met, smallest setting used).
+model:
+  name: liteel_seg
+  encoder: mobilenetv3_large_100
+  pretrained: true
+  in_chans: 3
+  num_classes: 5
+  decoder_channels: [48, 64, 96, 128]
+  n_refine: 1
+  use_strip: false
+  strip_kernel: 11
+  use_coord_att: false
+  use_context: false
+  context_kernel: 7
+  context_depth: 1
+  context_groups: 8
+  use_boundary_head: false
+  use_deep_supervision: false
+  head_dropout: 0.1
+  pad_divisor: 32
+  pad_mode: constant
+  output_stride: 16
+  use_aspp: true
+  aspp_channels: 64
+  aspp_rates: [6, 12, 18]

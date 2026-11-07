@@ -1,0 +1,13 @@
+{
+  "model": "g2_skipatt",
+  "input": [
+    32,
+    3,
+    448,
+    448
+  ],
+  "plain_img_per_s": 762.6947320518706,
+  "tta_img_per_s": 240.84837152989164,
+  "forward_passes": 3,
+  "slowdown": 3.166700805187768
+}

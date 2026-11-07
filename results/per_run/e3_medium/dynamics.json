@@ -1,0 +1,38 @@
+{
+  "run": "e3_medium",
+  "epochs_run": 100,
+  "window": 5,
+  "stopped_best_epoch": 80,
+  "val_iou_std_last_30": {
+    "crack": 0.4670102114102616,
+    "contact": 0.22474488431648573,
+    "interconnect": 0.6808608138536214,
+    "corrosion": 0.0
+  },
+  "monitors": {
+    "mIoU_4 (crack, contact, interconnect, corrosion)": {
+      "best_raw_epoch": 31,
+      "best_raw": 35.95547697503032,
+      "best_smoothed_epoch": 33,
+      "best_smoothed": 35.132859936961516,
+      "would_stop_at": 63,
+      "mIoU_4_at_best_smoothed_epoch": 34.16906087520306
+    },
+    "mIoU_3 without corrosion (crack, contact, interconnect)": {
+      "best_raw_epoch": 90,
+      "best_raw": 41.544312264249555,
+      "best_smoothed_epoch": 91,
+      "best_smoothed": 41.46560305776964,
+      "would_stop_at": null,
+      "mIoU_4_at_best_smoothed_epoch": 31.087934083545715
+    },
+    "crack + contact only": {
+      "best_raw_epoch": 80,
+      "best_raw": 55.45931618530424,
+      "best_smoothed_epoch": 80,
+      "best_smoothed": 55.374008829219235,
+      "would_stop_at": null,
+      "mIoU_4_at_best_smoothed_epoch": 31.06689845682374
+    }
+  }
+}

@@ -1,0 +1,7 @@
+# ps_csb_b1: Phase 4 (CSB dataset_20221008). Copy of configs/model/ps_b1_lraspp.yaml with num_classes 4.
+model:
+  name: tv_lraspp_mnv3l
+  pretrained: true
+  in_chans: 3
+  num_classes: 4
+  pad_divisor: 32

@@ -1,0 +1,41 @@
+{
+  "b1": {
+    "label": "LR-ASPP MobileNetV3-L",
+    "params_M": 3.218818,
+    "GFLOPs_448_2xMACs_thop": 3.186548528,
+    "throughput_bs32_fp16_448_img_per_s": 1051.108439837597
+  },
+  "b2": {
+    "label": "SegFormer-B0",
+    "params_M": 3.715429,
+    "GFLOPs_448_2xMACs_thop": 10.367565824,
+    "throughput_bs32_fp16_448_img_per_s": 356.26945620886323
+  },
+  "b3": {
+    "label": "U-Net ResNet-18",
+    "params_M": 14.328789,
+    "GFLOPs_448_2xMACs_thop": 33.47341312,
+    "throughput_bs32_fp16_448_img_per_s": 367.5579395362578
+  },
+  "b4": {
+    "label": "DeepLabV3+ MobileNetV2",
+    "params_M": 4.379541,
+    "GFLOPs_448_2xMACs_thop": 9.48753664,
+    "throughput_bs32_fp16_448_img_per_s": 507.1611470944654
+  },
+  "g2": {
+    "label": "LiteEL-Seg G2 (ours)",
+    "params_M": 3.426597,
+    "GFLOPs_448_2xMACs_thop": 3.848941952
+  },
+  "e6": {
+    "label": "LiteEL-Seg final_e6 (ours)",
+    "params_M": 3.168997,
+    "GFLOPs_448_2xMACs_thop": 2.279173376
+  },
+  "r50": {
+    "label": "DeepLabV3+ ResNet-50",
+    "params_M": 26.678613,
+    "GFLOPs_448_2xMACs_thop": 56.552617984
+  }
+}

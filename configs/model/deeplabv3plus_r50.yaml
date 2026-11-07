@@ -1,0 +1,8 @@
+# Calibration baseline: DeepLabV3+ with an ImageNet ResNet-50 encoder (segmentation_models_pytorch).
+model:
+  name: smp_deeplabv3plus
+  encoder: resnet50
+  pretrained: true
+  in_chans: 3                       # grayscale repeated to 3 channels
+  num_classes: 5
+  pad_divisor: 32

@@ -1,0 +1,8 @@
+# ps_csb_b4: Phase 4 (CSB dataset_20221008). Copy of configs/model/ps_b4_dlv3p_mnv2.yaml with num_classes 4.
+model:
+  name: smp_deeplabv3plus
+  encoder: mobilenet_v2
+  pretrained: true
+  in_chans: 3
+  num_classes: 4
+  pad_divisor: 32

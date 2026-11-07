@@ -1,0 +1,8 @@
+﻿# B4: DeepLabV3+ with an ImageNet MobileNetV2 encoder (smp, output stride 16). Paper suite, Phase 2.
+model:
+  name: smp_deeplabv3plus
+  encoder: mobilenet_v2
+  pretrained: true
+  in_chans: 3
+  num_classes: 5
+  pad_divisor: 32

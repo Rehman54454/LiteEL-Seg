@@ -1,0 +1,71 @@
+# Faithful re-implementation of PV-S3's fully supervised DeepLabV3+-R50 setup (protocol_report.md):
+#  data     : PV-S3 split (data_splits/pvs3, from external/PV-S3 el_splits); val = test = their val list
+#  training : CE with background as ignore_index (loss.ignore_background), no class weights, no Dice;
+#             long/short side random 0.5-2.0 x 299, random 224 crop, h-flip only, strong colour jitter;
+#             SGD lr 1e-2, momentum 0.9, wd 1e-4, poly 0.9 per iteration, 30 epochs, batch 16
+#  eval     : full native image, PV-S3 metric (eval.protocol: pvs3), LAST epoch reported (last.pt)
+# Differences that cannot be matched exactly: smp ImageNet ResNet-50 instead of their Drive backbone weights;
+# EMA of our model instead of their two EMA teachers; no Gaussian blur / hue jitter (grey images).
+run_name: pvs3_repro_deeplabv3plus_r50
+model_config: configs/model/deeplabv3plus_r50_os8.yaml
+
+paths:
+  splits_dir: data_splits/pvs3
+
+data:
+  resize_short: 299
+  crop_size: 224
+
+train:
+  batch_size: 16
+  num_workers: 8
+  prefetch_factor: 4
+  max_epochs: 30
+  amp_dtype: bf16
+  optimizer: sgd
+  momentum: 0.9
+  schedule: poly
+  lr: 1.0e-2
+  encoder_lr_mult: 1.0
+  weight_decay: 1.0e-4
+  warmup_epochs: 0
+  min_lr: 0.0
+  grad_clip: 0.0
+  ema_decay: 0.999
+  keep_last: 1
+  save_last: true
+  subset: null
+  val_subset: null
+  deterministic: false
+
+eval:
+  mode: native
+  protocol: pvs3
+  tta_flip: false
+  smooth_window: 1
+
+early_stopping:
+  patience: 1000            # never stop early: PV-S3 reports the final epoch
+  min_delta: 0.0
+
+loss:
+  ignore_background: true
+  class_weights: {mode: null}
+  weights: {ce: 1.0, dice: 0.0, focal: 0.0, skeleton_recall: 0.0, boundary: 0.0, deep_supervision: 0.0}
+  dice_include_background: false
+  focal_gamma: 2.0
+  skeleton: {class_id: 1, tube_iters: 1}
+  edge_kernel: 3
+
+augment:
+  scale_range: [0.5, 2.0]
+  hflip_p: 0.5
+  vflip_p: 0.0
+  rot90_p: 0.0
+  brightness: 0.2
+  contrast: 0.5
+  jitter_p: 0.8
+  copy_paste: {enabled: false, p: 0.0}
+
+sampler:
+  enabled: false

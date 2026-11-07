@@ -1,0 +1,363 @@
+{
+  "device": "NVIDIA GeForce RTX 5060 Ti",
+  "cuda": "12.8",
+  "torch": "2.8.0+cu128",
+  "timm": "1.0.30",
+  "total_mem_gb": 15.90179443359375,
+  "results": [
+    {
+      "encoder": "mobilenetv4_conv_small",
+      "stage": "stage1_base",
+      "params_M": 1.459093,
+      "infer_params_M": 1.459093,
+      "gmacs_thop": 0.427073472,
+      "gflops_2x_thop": 0.854146944,
+      "gflops_torch": 0.833162112,
+      "fps_fp32": 203.9035499505515,
+      "fps_fp16": 183.0110645745403,
+      "mem_gb": {
+        "8": 0.26587677001953125,
+        "16": 0.5045609474182129,
+        "32": 0.984893798828125
+      },
+      "max_safe_bs_est": 450,
+      "over_limit": false,
+      "eval_shapes_ok": [
+        "296x295",
+        "600x600",
+        "251x252",
+        "405x406"
+      ]
+    },
+    {
+      "encoder": "mobilenetv4_conv_small",
+      "stage": "stage2_structure",
+      "params_M": 1.585245,
+      "infer_params_M": 1.585245,
+      "gmacs_thop": 0.485542368,
+      "gflops_2x_thop": 0.971084736,
+      "gflops_torch": 0.943815168,
+      "fps_fp32": 154.98366239728716,
+      "fps_fp16": 142.09939781832847,
+      "mem_gb": {
+        "8": 0.2987699508666992,
+        "16": 0.5737628936767578,
+        "32": 1.1402525901794434
+      },
+      "max_safe_bs_est": 384,
+      "over_limit": false,
+      "eval_shapes_ok": [
+        "296x295",
+        "600x600",
+        "251x252",
+        "405x406"
+      ]
+    },
+    {
+      "encoder": "mobilenetv4_conv_small",
+      "stage": "stage3_full",
+      "params_M": 1.589032,
+      "infer_params_M": 1.585245,
+      "gmacs_thop": 0.485542368,
+      "gflops_2x_thop": 0.971084736,
+      "gflops_torch": 0.943815168,
+      "fps_fp32": 154.69349340600607,
+      "fps_fp16": 140.47471181261577,
+      "mem_gb": {
+        "8": 0.36956214904785156,
+        "16": 0.7106766700744629,
+        "32": 1.3982939720153809
+      },
+      "max_safe_bs_est": 314,
+      "over_limit": false,
+      "eval_shapes_ok": [
+        "296x295",
+        "600x600",
+        "251x252",
+        "405x406"
+      ]
+    },
+    {
+      "encoder": "efficientvit_b0",
+      "stage": "stage1_base",
+      "params_M": 0.767653,
+      "infer_params_M": 0.767653,
+      "gmacs_thop": 0.263958912,
+      "gflops_2x_thop": 0.527917824,
+      "gflops_torch": 0.495569664,
+      "fps_fp32": 184.63396731414446,
+      "fps_fp16": 160.18450692249183,
+      "mem_gb": {
+        "8": 0.35697364807128906,
+        "16": 0.6926932334899902,
+        "32": 1.3415861129760742
+      },
+      "max_safe_bs_est": 328,
+      "over_limit": false,
+      "eval_shapes_ok": [
+        "296x295",
+        "600x600",
+        "251x252",
+        "405x406"
+      ]
+    },
+    {
+      "encoder": "efficientvit_b0",
+      "stage": "stage2_structure",
+      "params_M": 0.893805,
+      "infer_params_M": 0.893805,
+      "gmacs_thop": 0.322427808,
+      "gflops_2x_thop": 0.644855616,
+      "gflops_torch": 0.60622272,
+      "fps_fp32": 132.8324487356431,
+      "fps_fp16": 124.87220890320803,
+      "mem_gb": {
+        "8": 0.39073657989501953,
+        "16": 0.7521638870239258,
+        "32": 1.4676389694213867
+      },
+      "max_safe_bs_est": 300,
+      "over_limit": false,
+      "eval_shapes_ok": [
+        "296x295",
+        "600x600",
+        "251x252",
+        "405x406"
+      ]
+    },
+    {
+      "encoder": "efficientvit_b0",
+      "stage": "stage3_full",
+      "params_M": 0.897592,
+      "infer_params_M": 0.893805,
+      "gmacs_thop": 0.322427808,
+      "gflops_2x_thop": 0.644855616,
+      "gflops_torch": 0.60622272,
+      "fps_fp32": 139.45907312012721,
+      "fps_fp16": 124.64202032747332,
+      "mem_gb": {
+        "8": 0.4622364044189453,
+        "16": 0.8967680931091309,
+        "32": 1.7506108283996582
+      },
+      "max_safe_bs_est": 251,
+      "over_limit": false,
+      "eval_shapes_ok": [
+        "296x295",
+        "600x600",
+        "251x252",
+        "405x406"
+      ]
+    },
+    {
+      "encoder": "repvit_m0_9",
+      "stage": "stage1_base",
+      "params_M": 4.853525,
+      "infer_params_M": 4.853525,
+      "gmacs_thop": 1.523553216,
+      "gflops_2x_thop": 3.047106432,
+      "gflops_torch": 2.93301696,
+      "fps_fp32": 95.09579117914747,
+      "fps_fp16": 89.04961751187246,
+      "mem_gb": {
+        "8": 0.6699070930480957,
+        "16": 1.2421154975891113,
+        "32": 2.3947081565856934
+      },
+      "max_safe_bs_est": 186,
+      "over_limit": false,
+      "eval_shapes_ok": [
+        "296x295",
+        "600x600",
+        "251x252",
+        "405x406"
+      ]
+    },
+    {
+      "encoder": "repvit_m0_9",
+      "stage": "stage2_structure",
+      "params_M": 4.979677,
+      "infer_params_M": 4.979677,
+      "gmacs_thop": 1.582022112,
+      "gflops_2x_thop": 3.164044224,
+      "gflops_torch": 3.043670016,
+      "fps_fp32": 84.63924279025001,
+      "fps_fp16": 77.82972436252908,
+      "mem_gb": {
+        "8": 0.7038607597351074,
+        "16": 1.3085269927978516,
+        "32": 2.527810573577881
+      },
+      "max_safe_bs_est": 176,
+      "over_limit": false,
+      "eval_shapes_ok": [
+        "296x295",
+        "600x600",
+        "251x252",
+        "405x406"
+      ]
+    },
+    {
+      "encoder": "repvit_m0_9",
+      "stage": "stage3_full",
+      "params_M": 4.983464,
+      "infer_params_M": 4.979677,
+      "gmacs_thop": 1.582022112,
+      "gflops_2x_thop": 3.164044224,
+      "gflops_torch": 3.043670016,
+      "fps_fp32": 84.85780377821573,
+      "fps_fp16": 76.7035395922424,
+      "mem_gb": {
+        "8": 0.7742228507995605,
+        "16": 1.4524598121643066,
+        "32": 2.8130483627319336
+      },
+      "max_safe_bs_est": 157,
+      "over_limit": false,
+      "eval_shapes_ok": [
+        "296x295",
+        "600x600",
+        "251x252",
+        "405x406"
+      ]
+    },
+    {
+      "encoder": "mobilenetv3_large_100",
+      "stage": "stage1_base",
+      "params_M": 3.168997,
+      "infer_params_M": 3.168997,
+      "gmacs_thop": 0.471835968,
+      "gflops_2x_thop": 0.943671936,
+      "gflops_torch": 0.925341312,
+      "fps_fp32": 172.6537818603064,
+      "fps_fp16": 159.41978849143652,
+      "mem_gb": {
+        "8": 0.4851961135864258,
+        "16": 0.8990006446838379,
+        "32": 1.728506088256836
+      },
+      "max_safe_bs_est": 259,
+      "over_limit": false,
+      "eval_shapes_ok": [
+        "296x295",
+        "600x600",
+        "251x252",
+        "405x406"
+      ]
+    },
+    {
+      "encoder": "mobilenetv3_large_100",
+      "stage": "stage2_structure",
+      "params_M": 3.295149,
+      "infer_params_M": 3.295149,
+      "gmacs_thop": 0.530304864,
+      "gflops_2x_thop": 1.060609728,
+      "gflops_torch": 1.035994368,
+      "fps_fp32": 134.16001842290524,
+      "fps_fp16": 124.91086828854911,
+      "mem_gb": {
+        "8": 0.49465179443359375,
+        "16": 0.958770751953125,
+        "32": 1.8414459228515625
+      },
+      "max_safe_bs_est": 240,
+      "over_limit": false,
+      "eval_shapes_ok": [
+        "296x295",
+        "600x600",
+        "251x252",
+        "405x406"
+      ]
+    },
+    {
+      "encoder": "mobilenetv3_large_100",
+      "stage": "stage3_full",
+      "params_M": 3.298936,
+      "infer_params_M": 3.295149,
+      "gmacs_thop": 0.530304864,
+      "gflops_2x_thop": 1.060609728,
+      "gflops_torch": 1.035994368,
+      "fps_fp32": 133.3355822602202,
+      "fps_fp16": 125.13215519740673,
+      "mem_gb": {
+        "8": 0.5658941268920898,
+        "16": 1.0828518867492676,
+        "32": 2.119673252105713
+      },
+      "max_safe_bs_est": 208,
+      "over_limit": false,
+      "eval_shapes_ok": [
+        "296x295",
+        "600x600",
+        "251x252",
+        "405x406"
+      ]
+    }
+  ],
+  "real_batch": {
+    "x": [
+      16,
+      3,
+      288,
+      288
+    ],
+    "x_dtype": "torch.float32",
+    "y": [
+      16,
+      288,
+      288
+    ],
+    "y_values": [
+      0,
+      1,
+      2,
+      3,
+      128
+    ],
+    "out": {
+      "seg": [
+        16,
+        5,
+        288,
+        288
+      ],
+      "edge": [
+        16,
+        1,
+        288,
+        288
+      ],
+      "aux": [
+        [
+          16,
+          5,
+          288,
+          288
+        ],
+        [
+          16,
+          5,
+          288,
+          288
+        ]
+      ]
+    },
+    "loss": 2.0773496627807617,
+    "grad_finite": true,
+    "val_native": {
+      "image": "Bent Cure 0Pa TestName_20201222_165250.586_C001.jpg",
+      "x": [
+        3,
+        416,
+        416
+      ],
+      "seg": [
+        1,
+        5,
+        416,
+        416
+      ]
+    }
+  },
+  "over_limit": []
+}

@@ -1,0 +1,34 @@
+{
+  "val_last5": {
+    "final_e6": {
+      "score": 0.45755476225033986,
+      "mIoU_4": 0.43881176961000357,
+      "epochs": 100
+    },
+    "lovasz_ft": {
+      "score": 0.4572140456251968,
+      "mIoU_4": 0.43083327917999636,
+      "epochs": 30
+    },
+    "long200": {
+      "score": 0.4216704104082726,
+      "mIoU_4": 0.4165018008410694,
+      "epochs": 200
+    },
+    "inter_cap20": {
+      "score": 0.42560312310345677,
+      "mIoU_4": 0.4037639414391565,
+      "epochs": 100
+    }
+  },
+  "b_winner": "lovasz_ft",
+  "clear_margin": 0.005,
+  "b_winner_margin": -0.0003407166251430671,
+  "run_seeds": false,
+  "family": "final_e6",
+  "final_combination": {
+    "kind": "seeds",
+    "bias": 0.0,
+    "family": "final_e6"
+  }
+}

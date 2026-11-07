@@ -1,0 +1,13 @@
+{
+  "model": "g2_aspp128_skipatt",
+  "input": [
+    32,
+    3,
+    448,
+    448
+  ],
+  "plain_img_per_s": 749.9392666324162,
+  "tta_img_per_s": 237.03507052319364,
+  "forward_passes": 3,
+  "slowdown": 3.1638325289887237
+}
