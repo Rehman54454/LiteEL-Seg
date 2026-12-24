@@ -2,6 +2,23 @@
 
 The checkpoints are NOT part of this code package; they are attached separately as release assets. Nothing has been uploaded yet. Verify downloads with the sha256 column. Attach these files (EMA weights inside `ema.module`; load with `src.engine.evaluator.load_ema_model`).
 
+Asset names use the config names. Paper names:
+
+| Asset prefix | Model in the paper | Training |
+|---|---|---|
+| `mnv3_os16_aspp` | LiteEL-Seg | UCF-EL, final recipe |
+| `final_e6` | LiteEL-Seg-S32 | UCF-EL, final recipe |
+| `final_r50` | DeepLabV3+ ResNet-50 | UCF-EL, final recipe |
+| `ps_b1_lraspp` | LR-ASPP MobileNetV3-L | UCF-EL, final recipe |
+| `ps_b4_dlv3p_mnv2` | DeepLabV3+ MobileNetV2 | UCF-EL, final recipe |
+| `g2_pvs3_protocol` | LiteEL-Seg | UCF-EL, PV-S3 protocol (background ignored) |
+| `e7_pvs3_protocol` | LiteEL-Seg-S32 | UCF-EL, PV-S3 protocol (background ignored) |
+| `ps_csb_g2` | LiteEL-Seg | CSB |
+| `ps_csb_e6` | LiteEL-Seg-S32 | CSB |
+| `ps_csb_r50` | DeepLabV3+ ResNet-50 | CSB |
+| `ps_csb_b1` | LR-ASPP MobileNetV3-L | CSB |
+| `ps_csb_b4` | DeepLabV3+ MobileNetV2 | CSB |
+
 | Asset name | Source checkpoint | MB | sha256 |
 |---|---|---|---|
 | mnv3_os16_aspp_seed42_last.pt | `outputs\checkpoints\mnv3_os16_aspp\last.pt` | 53.1 | `1c3de14a345e29e65cb131917a4d3155ea618e4872149dd1cda0ea2e88cb5cf3` |

@@ -1,9 +1,15 @@
 # Diagnosis Report: Why Stage 1 Scores 37.4% Test mIoU_4
 
+> **Development report, kept for transparency; not a source for paper claims.** Model names follow the paper: LiteEL-Seg
+> (`mnv3_os16_aspp`), LiteEL-Seg-S32 (`final_e6`), DeepLabV3+ ResNet-50 (`final_r50`). "LiteEL-Seg" with another encoder
+> or decoder means an earlier prototype. Results here use at most 3 seeds and are superseded by the 5-seed results in `CLAIMS.md`:
+> LiteEL-Seg 52.97 ± 1.29, LiteEL-Seg-S32 51.75 ± 1.43, DeepLabV3+ ResNet-50 53.88 ± 1.06 mIoU_4. LiteEL-Seg vs
+> DeepLabV3+ ResNet-50: not significantly different (Holm p = 0.51), not proven equivalent at ±2 points (TOST p = 0.093).
+
 - **Date:** 2026-10-25
 - **Environment:** conda env `c2f-seg`, RTX 5060 Ti. All runs and evaluations use `train.deterministic=false`.
 - **Scope:** `Dataset/` was not modified.
-- **Question:** stage 1 (`outputs/logs/stage1_base/`) reaches **37.42%** test mIoU_4. Published UCF-EL numbers are 57.3% (DeepLabv3-R50) and 70.84% (DeepLabv3+-R50, PV-S3). Before changing the model, find out why.
+- **Question:** stage 1 (`outputs/logs/stage1_base/`) reaches **37.42%** test mIoU_4. Published UCF-EL numbers are 57.3% (DeepLabv3 ResNet-50) and 70.84% (DeepLabv3+ ResNet-50, PV-S3). Before changing the model, find out why.
 
 ---
 
@@ -20,13 +26,13 @@
    - They also contain **71% of the interconnect test ground truth**.
    - Fix: run inference at the training scale (short side 299), then upsample the probabilities back so metrics stay at native resolution.
      - stage 1 best.pt: **37.42 → 41.73**
-     - DeepLabV3+-R50: **30.73 → 46.41**
+     - DeepLabV3+ ResNet-50: **30.73 → 46.41**
 2. **Model selection was distorted.**
    - The val set is even more scale-shifted than test, and val mIoU_4 swings with the 6 corrosion images (corrosion std 6.6 points vs 0.3–1.6 for the other classes).
    - So best.pt was the *epoch-45 corrosion spike*. The last checkpoint (epoch 75) scores **43.57** on test at the training scale (+1.8).
    - For the calibration run with native validation, early stopping picked **epoch 8**. That run then stopped at epoch 28.
 3. **The calibration model is not much better than ours.**
-   - DeepLabV3+-R50 (26.7M params) in our pipeline reaches **46.41** test mIoU_4 (with validation at the training scale). Stage 1 (1.46M params) reaches 41.73 with its best.pt, or 43.57 with its last epoch.
+   - DeepLabV3+ ResNet-50 (26.7M params) in our pipeline reaches **46.41** test mIoU_4 (with validation at the training scale). Stage 1 (1.46M params) reaches 41.73 with its best.pt, or 43.57 with its last epoch.
    - Our pipeline does not reproduce 70.84 even with the paper's own model. **The bottleneck is the pipeline, labels and protocol, not the LiteEL-Seg architecture.** The architecture gap is only about 3–5 points.
 4. **The labels set a ceiling. Both models fit the *training* images no better than test.**
    - On 1,500 training images, both models score about **69 crack IoU and 50 contact IoU**.
@@ -148,7 +154,7 @@ The original `training/utils.py` computes IoU the same way (dataset-level, dropp
 | stage 1 best.pt, native inference | 37.42 | 20.55 | 38.67 | 33.59 |
 | stage 1 best.pt, training-scale inference | 41.73 | 19.83 | 41.71 | 31.51 |
 | stage 1 epoch 75, training-scale inference | 43.57 | 21.80 | 42.75 | 33.36 |
-| DeepLabV3+-R50 (s299 run), training-scale inference | 46.41 | 25.10 | 43.69 | 36.76 |
+| DeepLabV3+ ResNet-50 (s299 run), training-scale inference | 46.41 | 25.10 | 43.69 | 36.76 |
 
 Per-class per-image (GT) IoU for stage 1 best.pt, native inference:
 
@@ -188,9 +194,9 @@ Per-class per-image (GT) IoU for stage 1 best.pt, native inference:
 | **mIoU_4** | **46.41** | | | **70.84** |
 
 **Reading the results.**
-1. **The same weights score 30.73 at native resolution and 46.41 at the training scale.** At native resolution, crack precision falls to 27.5% and crack IoU to 25.6. The larger receptive field of R50 makes it *more* scale-sensitive than LiteEL-Seg.
-2. **R50 vs ours, under the same protocol:**
-   - DeepLabV3+-R50: 46.41 (best.pt) and 43.38 (last epoch of run 1)
+1. **The same weights score 30.73 at native resolution and 46.41 at the training scale.** At native resolution, crack precision falls to 27.5% and crack IoU to 25.6. The larger receptive field of DeepLabV3+ ResNet-50 makes it *more* scale-sensitive than LiteEL-Seg.
+2. **DeepLabV3+ ResNet-50 vs ours, under the same protocol:**
+   - DeepLabV3+ ResNet-50: 46.41 (best.pt) and 43.38 (last epoch of run 1)
    - stage 1: 41.73 (best.pt) and 43.57 (epoch 75)
 
    **A 26.7 M-param reference model is about 3–5 points better than our 1.46 M model, not 30.** Our pipeline is the bottleneck.
@@ -206,7 +212,7 @@ Per-class per-image (GT) IoU for stage 1 best.pt, native inference:
 | Model | crack | contact | interconnect | corrosion | mIoU_4 |
 |---|---|---|---|---|---|
 | stage 1, epoch 75 | 68.90 | 49.52 | 22.84 | 51.02 | 48.07 |
-| DeepLabV3+-R50, epoch 28 | 68.75 | 49.92 | 7.08 | 39.82 | 41.39 |
+| DeepLabV3+ ResNet-50, epoch 28 | 68.75 | 49.92 | 7.08 | 39.82 | 41.39 |
 
 Neither model can reproduce the *training* labels much better than test (crack about 69, contact about 50). The limit is label geometry and ambiguity at this resolution, not overfitting and not capacity. PV-S3's protocol cannot be checked against our labels (their crack 88.4 is far above what either model reaches *on its own training images*). PV-S3 may have used different masks, a different split, or test-set selection; the original UCF-EL `train.py` uses the test set as its val set. **Treat 70.84 as not directly comparable. Use our calibration (46.4) as the realistic reference.**
 
@@ -223,7 +229,7 @@ Dynamics figures:
 - 4 per-class grids: `pred_crack.png`, `pred_contact.png`, `pred_interconnect.png`, `pred_corrosion.png`.
 
 **Layout and selection:**
-- Columns: image | ground truth | stage 1 (best.pt) | DeepLabV3+-R50 (s299 run).
+- Columns: image | ground truth | stage 1 (best.pt) | DeepLabV3+ ResNet-50 (s299 run).
 - Both models run inference at short side 299 with argmax.
 - Images were chosen with a seeded draw: 4 per class, one per module where possible.
 
@@ -314,10 +320,10 @@ So the corrosion-driven choice cost about 2 test points. Part of the val/test di
 
 | # | Cause | Evidence | Effect on test mIoU_4 | Fix |
 |---|---|---|---|---|
-| 1 | **Train/eval scale mismatch** (single-scale 299 training, native eval on cells up to 1076 px) | 39 large test cells hold 43% of crack FP, 87% of interconnect FP and 71% of interconnect GT; R50 crack precision drops to 27.5% at native | **+4.3** (stage 1), **+15.7** (R50) | Run inference at the training scale: `eval.infer_short: 299`, used for val *and* test; metrics stay at native resolution. **Add multi-scale training** (short side random 0.6–1.5 × 299, like the original), then re-check native vs s299 vs multi-scale TTA. |
-| 2 | **Checkpoint selection driven by corrosion noise and scale-shifted val** | best.pt = corrosion spike at epoch 45; epoch 75 is better on val (s299) and test; R50 native-val run kept epoch 8 | **+1.8** (stage 1), **+6.3** (R50 run 1, epoch 28 vs epoch 8) | Validate with `infer_short`. Monitor a smoothed mean of crack/contact/interconnect, or mIoU_4 with a longer window (5–7) and an extra minimum-IoU guard. Keep the last checkpoint as a fallback. Don't stop on corrosion, which has only 6 val images. |
-| 3 | **Label geometry and ambiguity ceiling** (contact rectangles, selective annotation, coarse crack polygons, partial busbar labels, unlabelled faint corrosion) | Both models: training-set crack about 69, contact about 50 IoU; R50 vs LiteEL differ by only 3–5 points | Caps us at about mid-40s to low-50s under this protocol | Accept 46.4 (R50 under the same protocol) as the reference rather than 70.84. Also report per-image (GT) IoU and F1. Consider boundary-tolerant metrics (e.g. a 2–3 px tolerance) as secondary results. |
-| 4 | **Stage-1 false positives on dark cell borders and busbars** (crack on edge bands, interconnect on normal busbars) | §1 FP breakdown, §5 figures; R50 does this much less | A few points on crack/interconnect precision | The stage-2 context modules (strip / coord-att / large-kernel) should target this. Add random cell-border crops and black-padding augmentation. For interconnect, consider an image-level presence head (gating) and the stage-3 rare-class sampler / copy-paste. |
+| 1 | **Train/eval scale mismatch** (single-scale 299 training, native eval on cells up to 1076 px) | 39 large test cells hold 43% of crack FP, 87% of interconnect FP and 71% of interconnect GT; DeepLabV3+ ResNet-50 crack precision drops to 27.5% at native | **+4.3** (stage 1), **+15.7** (DeepLabV3+ ResNet-50) | Run inference at the training scale: `eval.infer_short: 299`, used for val *and* test; metrics stay at native resolution. **Add multi-scale training** (short side random 0.6–1.5 × 299, like the original), then re-check native vs s299 vs multi-scale TTA. |
+| 2 | **Checkpoint selection driven by corrosion noise and scale-shifted val** | best.pt = corrosion spike at epoch 45; epoch 75 is better on val (s299) and test; DeepLabV3+ ResNet-50 native-val run kept epoch 8 | **+1.8** (stage 1), **+6.3** (DeepLabV3+ ResNet-50 run 1, epoch 28 vs epoch 8) | Validate with `infer_short`. Monitor a smoothed mean of crack/contact/interconnect, or mIoU_4 with a longer window (5–7) and an extra minimum-IoU guard. Keep the last checkpoint as a fallback. Don't stop on corrosion, which has only 6 val images. |
+| 3 | **Label geometry and ambiguity ceiling** (contact rectangles, selective annotation, coarse crack polygons, partial busbar labels, unlabelled faint corrosion) | Both models: training-set crack about 69, contact about 50 IoU; DeepLabV3+ ResNet-50 vs LiteEL differ by only 3–5 points | Caps us at about mid-40s to low-50s under this protocol | Accept 46.4 (DeepLabV3+ ResNet-50 under the same protocol) as the reference rather than 70.84. Also report per-image (GT) IoU and F1. Consider boundary-tolerant metrics (e.g. a 2–3 px tolerance) as secondary results. |
+| 4 | **Stage-1 false positives on dark cell borders and busbars** (crack on edge bands, interconnect on normal busbars) | §1 FP breakdown, §5 figures; DeepLabV3+ ResNet-50 does this much less | A few points on crack/interconnect precision | The stage-2 context modules (strip / coord-att / large-kernel) should target this. Add random cell-border crops and black-padding augmentation. For interconnect, consider an image-level presence head (gating) and the stage-3 rare-class sampler / copy-paste. |
 | 5 | **Interconnect test set dominated by a few large modules** (M0093, M0106, M0118) | 71% of interconnect test GT in the 39 large cells | Interconnect IoU is very noisy (6–18) | Report interconnect per module and with/without the large cells. Never pick a threshold or epoch on interconnect alone. |
 | 6 | Loss calibration (ENS-weighted CE + Dice → defect-biased) | Best val threshold is 0.3 for stage 1 | ≤ +0.9 | Optional. Keep argmax as the headline; the threshold choice doesn't transfer between models (0.3 vs 0.6). |
 | – | Metric definition, normalisation, ignore handling | §3, §7 | none | No change needed. |
@@ -327,7 +333,7 @@ So the corrosion-driven choice cost about 2 test points. Part of the val/test di
 - (b) multi-scale training resize
 - (c) a monitor that excludes or down-weights corrosion
 
-Based on the evidence above (stage 1 epoch 75 at s299 = 43.6), I expect at least 44 test mIoU_4, against 46.4 for DeepLabV3+-R50 under the same protocol. After that, stage 2/3 can be judged against **46.4**, not 70.8.
+Based on the evidence above (stage 1 epoch 75 at s299 = 43.6), I expect at least 44 test mIoU_4, against 46.4 for DeepLabV3+ ResNet-50 under the same protocol. After that, stage 2/3 can be judged against **46.4**, not 70.8.
 
 ## 9. Code changes and reproduction
 

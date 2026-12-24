@@ -212,3 +212,19 @@ The ONNX export uses a fixed 1×3×448×448 input (opset 17). The PyTorch / ONNX
 **Change.** One line in the workspace copy: `Base/base_dataloader.py:22` `'pin_memory': True` → `False`, marked with a comment.
 
 **Effect on results.** None. Pinning only changes how fast host-to-GPU copies run, not the values copied, the sampling or the training. No other file of their code is changed.
+
+### A8. Naming note (added 2026-12-25, after the study; naming only)
+
+The paper uses other model names than this document. The frozen text above is unchanged; read it with this mapping:
+
+| Name in this document | Name in the paper |
+|---|---|
+| G2 (`mnv3_os16_aspp`) | LiteEL-Seg |
+| final_e6 | LiteEL-Seg-S32 |
+| final_r50 | DeepLabV3+ ResNet-50 |
+| B1 | LR-ASPP MobileNetV3-L |
+| B2 | SegFormer-B0 |
+| B3 | U-Net ResNet-18 |
+| B4 | DeepLabV3+ MobileNetV2 |
+
+No model, run, margin, test or result is affected.

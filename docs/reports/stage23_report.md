@@ -1,5 +1,11 @@
 # Stage 2 / Stage 3 v2 Ablation Report
 
+> **Development report, kept for transparency; not a source for paper claims.** Model names follow the paper: LiteEL-Seg
+> (`mnv3_os16_aspp`), LiteEL-Seg-S32 (`final_e6`), DeepLabV3+ ResNet-50 (`final_r50`). "LiteEL-Seg" with another encoder
+> or decoder means an earlier prototype. Results here use at most 3 seeds and are superseded by the 5-seed results in `CLAIMS.md`:
+> LiteEL-Seg 52.97 ± 1.29, LiteEL-Seg-S32 51.75 ± 1.43, DeepLabV3+ ResNet-50 53.88 ± 1.06 mIoU_4. LiteEL-Seg vs
+> DeepLabV3+ ResNet-50: not significantly different (Holm p = 0.51), not proven equivalent at ±2 points (TOST p = 0.093).
+
 - **Date:** 2026-10-25
 - **Environment:** conda env `c2f-seg`, `deterministic=false`. `Dataset/` was not modified.
 - **Runs:**
@@ -33,7 +39,7 @@
 | stage2_structure_v2 | last.pt | 100 | 1.59 | 0.97 | 147 | 2,790 | 44.49 | 62.9 | 48.3 | 13.8 | 53.0 | 54.72 | 68.17 |
 | stage3_full_v2 | best.pt | 111 | 1.59 | 0.97 | 152 | 2,882 | 42.30 | 62.5 | 48.5 | 5.0 | 53.1 | 52.83 | 67.81 |
 | stage3_full_v2 | last.pt | 141 | 1.59 | 0.97 | 151 | 2,876 | 42.12 | 62.8 | **48.9** | 4.8 | 52.0 | 52.70 | 66.80 |
-| *Reference: DeepLabV3+-R50* | best.pt | 48 | 26.68 | 23.37 | 199 | 619 | **46.41** | **67.1** | **49.8** | 15.1 | 53.6 | 56.37 | 66.92 |
+| *Reference: DeepLabV3+ ResNet-50* | best.pt | 48 | 26.68 | 23.37 | 199 | 619 | **46.41** | **67.1** | **49.8** | 15.1 | 53.6 | 56.37 | 66.92 |
 
 **Notes on the columns:**
 - Per-class columns are our-protocol IoU.
@@ -41,7 +47,7 @@
   - stage 1 last: 78.6 / 61.2 / 57.8 / 77.5
   - stage 2 best: 80.0 / 62.9 / 56.8 / 88.6
   - stage 3 last: 87.7 / 64.6 / 26.2 / 88.7
-  - R50: 80.3 / 66.1 / 26.4 / 94.9
+  - DeepLabV3+ ResNet-50: 80.3 / 66.1 / 26.4 / 94.9
 - Params are inference parameters. Stage 3's edge head and auxiliary heads are training-only, so stage 3 has the same inference model as stage 2.
 - FPS and throughput are measured at the end of each run on 1×3×288×288 (bs1 fp32) and bs32 fp16 autocast. Repeated measurements of the same model vary by about 5–20% (stage 1: 192 vs 201 FPS, 3,520 vs 4,291 img/s), so only the large gaps are meaningful.
 
@@ -59,7 +65,7 @@ Classes are crack / contact / interconnect / corrosion.
 | stage1_base_v2 | last | 75.1 / 61.5 / 18.6 / 71.5 | 79.9 / 65.3 / 58.6 / 78.1 | 3.25 M | 0.65 M |
 | stage2_structure_v2 | last | 72.8 / 63.4 / 18.5 / 54.4 | 82.2 / 66.9 / 35.5 / 95.5 | 3.81 M | 0.40 M |
 | stage3_full_v2 | last | **67.4** / 64.0 / **5.5** / 55.1 | **90.1** / 67.4 / 27.5 / 90.3 | **5.35 M** | **1.19 M** |
-| DeepLabV3+-R50 | best | 79.2 / 63.3 / 26.1 / 54.9 | 81.5 / 70.0 / 26.5 / 95.7 | 2.60 M | 0.19 M |
+| DeepLabV3+ ResNet-50 | best | 79.2 / 63.3 / 26.1 / 54.9 | 81.5 / 70.0 / 26.5 / 95.7 | 2.60 M | 0.19 M |
 
 ## 2. How reliable the differences are
 
@@ -74,7 +80,7 @@ Classes are crack / contact / interconnect / corrosion.
   | stage 1 | 53.8 | 54.8 |
   | stage 2 | 55.2 | 55.6 |
   | stage 3 | 55.5 | 55.9 |
-  | R50 | 58.5 | |
+  | DeepLabV3+ ResNet-50 | 58.5 | |
 
 - **best.pt vs last.pt.** best.pt never beat last.pt clearly:
   - stage 1: −2.7
@@ -106,9 +112,9 @@ Classes are crack / contact / interconnect / corrosion.
 - **Cost:** no inference cost (same deployed network), but training is about 30% slower per epoch (49 s vs 38 s).
 
 **Overall.**
-- The best LiteEL-Seg model is still `stage1_base_v2` last.pt: **46.39**, equal to DeepLabV3+-R50 (46.41) with 18× fewer parameters, 27× fewer GFLOPs and about 7× the bs32 throughput.
+- The best LiteEL-Seg model is still `stage1_base_v2` last.pt: **46.39** (one run), close to the single DeepLabV3+ ResNet-50 run (46.41), with 18× fewer parameters, 27× fewer GFLOPs and about 7× the bs32 throughput.
 - The stage 2 and 3 additions slightly improve crack + contact (+0.8 / +1.1 points on the crack + contact mean). They lose mIoU_4 through interconnect (and, in stage 3, crack precision).
-- R50 is still ahead on the stable classes (crack 67.1, contact 49.8) because it has **better precision**: background→crack false positives are 2.6 M vs 3.3–5.4 M for our models.
+- DeepLabV3+ ResNet-50 is still ahead on the stable classes (crack 67.1, contact 49.8) because it has **better precision**: background→crack false positives are 2.6 M vs 3.3–5.4 M for our models.
 
 ## 4. Recommended next improvement
 
@@ -117,7 +123,7 @@ Classes are crack / contact / interconnect / corrosion.
 1. **Split stage 3 into a loss part and a data part,** and fix the precision of each.
    - **`stage3a`** = stage 2 + boundary + deep supervision + Skeleton Recall at **weight 0.2–0.3**, with **no copy-paste and no sampler**. This tests whether the losses help once the interconnect damage is removed.
    - **`stage3b`** = `stage3a` + copy-paste for **corrosion only**, no interconnect pastes. Interconnect pasting on busbars is the likely cause of the collapse.
-2. **Attack background false positives, the error that separates us from R50.** All our models lose crack precision to dark cell borders and busbars (`diagnosis_report.md` §5).
+2. **Attack background false positives, the error that separates us from DeepLabV3+ ResNet-50.** All our models lose crack precision to dark cell borders and busbars (`diagnosis_report.md` §5).
    - Add a background hard-negative term, e.g. OHEM on background or a lower effective-number weight for interconnect/corrosion, which are currently 13–21× background.
    - Add border/black-padding augmentation for the dark edge bands.
    - Monitor crack precision alongside IoU.
@@ -127,7 +133,7 @@ Classes are crack / contact / interconnect / corrosion.
    - Train to a fixed budget (for example 100 epochs) instead of early-stopping on a 975-cell val set.
    - Report mean ± std over 2–3 seeds for the final table, because interconnect and corrosion alone move mIoU_4 by ±2 points.
 4. **Only then consider capacity.**
-   - The remaining gap to R50 on crack (−3.9) and contact (−1.5) may need a slightly larger encoder (e.g. `mobilenetv4_conv_medium`) rather than more decoder modules.
+   - The remaining gap to DeepLabV3+ ResNet-50 on crack (−3.9) and contact (−1.5) may need a slightly larger encoder (e.g. `mobilenetv4_conv_medium`) rather than more decoder modules.
    - Stage 2's modules cost 25% of the FPS for +2 contact.
 
 ## 5. Files added or changed

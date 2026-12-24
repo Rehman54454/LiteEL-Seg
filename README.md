@@ -1,24 +1,45 @@
-# LiteEL-Seg: protocol audit, fair benchmark and a lightweight model for EL defect segmentation
+# Background-Aware Evaluation and Efficient Segmentation of Defects in Photovoltaic Electroluminescence Images
 
-Code, configs, split lists and result files for the paper. **No dataset files and no model weights are included.**
+Code, configs, split lists and result files for the paper, including the lightweight model **LiteEL-Seg**. **No dataset files and
+no model weights are included.**
 
-**Author:** Muhammad Abdul Rehman Zafar, Department of Computer Engineering, Capital University of Science and Technology (CUST),
-Islamabad, Pakistan.
+**Authors:** Muhammad Abdul Rehman Zafar, Noman Mujeeb Khan. Department of Computer Engineering, Capital University of Science and
+Technology (CUST), Islamabad, Pakistan.
 
 ## Summary
 
 Published scores on UCF-EL defect segmentation (e.g. PV-S3) exclude the background class from both the loss and the metric.
-We show that this protocol hides near-total false positives: models trained that way score
-73–87 mIoU on the PV-S3 metric but only 6–9 when
-background is counted, and the official PV-S3 code reproduces the behaviour (80.88 on its own metric). We then benchmark
-seven models under one fair, pre-registered protocol (background counted, dataset-level confusion matrix, official test
-split evaluated once, 5 seeds, Holm-corrected tests and TOST). Our 3.4 M-parameter LiteEL-Seg G2 reaches
-**52.97 ± 1.29 mIoU_4**, statistically indistinguishable from DeepLabV3+-R50 (53.88 ± 1.06; Holm p =
-0.51) at 14.7× fewer GFLOPs and
-5.4× lower CPU latency; equivalence at ±2 points is
-not shown (TOST p = 0.093; G2 is at most 2.31 points
-lower). An off-the-shelf LR-ASPP matches G2 on UCF-EL but drops 6 points on a second dataset (CSB), where G2 and final_e6 stay
-on par with R50. All claims with their evidence are listed in `CLAIMS.md`.
+We show that this protocol can hide near-total false positives: models trained that way score 73–87 mIoU on the PV-S3 metric but
+only 6–9 when background is counted, and the official PV-S3 code reproduces the behaviour (80.88 on its own metric). We then
+benchmark seven models under one pre-registered protocol (background counted, dataset-level confusion matrix, official test
+split evaluated once, 5 seeds, Holm-corrected tests and TOST).
+
+- **UCF-EL.** The 3.4 M-parameter LiteEL-Seg reaches **52.97 ± 1.29 mIoU_4**; DeepLabV3+ ResNet-50 reaches 53.88 ± 1.06. The two are
+  not significantly different (Holm p = 0.51), not proven equivalent at ±2 points (TOST p = 0.093). LiteEL-Seg
+  uses 14.7× fewer GFLOPs and has 5.4× lower CPU latency.
+- **Off-the-shelf baseline.** LR-ASPP MobileNetV3-L has a similar mean on UCF-EL (53.20 ± 0.78) at slightly lower cost, so we do not
+  claim a better architecture there.
+- **Second dataset (CSB).** LiteEL-Seg and LiteEL-Seg-S32 are not significantly different from DeepLabV3+ ResNet-50 (Holm p ≥ 0.54);
+  LR-ASPP is 6 points lower.
+
+All claims with their evidence are listed in `CLAIMS.md`.
+
+## Paper name ↔ config name
+
+Configs, runs, checkpoints and result files keep their original names. Use this table to find them:
+
+| Paper name | Train config (`configs/train/`) | CSB config | PV-S3-protocol config | `--models` / results key | Label in `results/tables/` |
+|---|---|---|---|---|---|
+| LiteEL-Seg | `mnv3_os16_aspp.yaml` | `ps_csb_g2.yaml` | `g2_pvs3_protocol.yaml` | `g2` | LiteEL-Seg G2 (ours) |
+| LiteEL-Seg-S32 | `final_e6.yaml` | `ps_csb_e6.yaml` | `e7_pvs3_protocol.yaml` | `e6` | LiteEL-Seg final_e6 (ours) |
+| DeepLabV3+ ResNet-50 | `final_r50.yaml` | `ps_csb_r50.yaml` | `pvs3_repro_deeplabv3plus_r50.yaml` | `r50` | DeepLabV3+ ResNet-50 |
+| LR-ASPP MobileNetV3-L | `ps_b1_lraspp.yaml` | `ps_csb_b1.yaml` | `ps_b1_lraspp_pvs3.yaml` | `b1` | LR-ASPP MobileNetV3-L |
+| SegFormer-B0 | `ps_b2_segformer_b0.yaml` | – | – | `b2` | SegFormer-B0 |
+| U-Net ResNet-18 | `ps_b3_unet_r18.yaml` | – | – | `b3` | U-Net ResNet-18 |
+| DeepLabV3+ MobileNetV2 | `ps_b4_dlv3p_mnv2.yaml` | `ps_csb_b4.yaml` | `ps_b4_dlv3p_mnv2_pvs3.yaml` | `b4` | DeepLabV3+ MobileNetV2 |
+
+LiteEL-Seg-S32 is the same network at output stride 32 without LightASPP. The keys of the CSB and PV-S3-protocol runs are
+`csb_<key>` and `<key>_pvs3`. All configs are listed in `configs/INDEX.md`.
 
 ## Folder structure
 
@@ -38,7 +59,7 @@ LiteEL-Seg/
 ├── docs/                     # all project reports, pre-registration, final report
 │   ├── errata/               # erratum file
 │   ├── reports/              # development reports (dataset ... tweak)
-│   ├── skipped/              # why B5 PV-MambaSeg was skipped
+│   ├── skipped/              # why PV-MambaSeg was skipped
 │   └── … 4 file(s)
 ├── reproduce/                # one script per paper table (full pipeline or --from-results)
 ├── results/                  # all numbers behind the paper (small text files)
@@ -104,7 +125,7 @@ runners, `PVS3_PY` / `PVS3_WORKSPACE` the separate PV-S3 environment and workspa
 ## Usage (run everything from this folder)
 
 ```
-# train one model (final recipe), one seed; --resume continues after an interruption
+# train LiteEL-Seg (final recipe), one seed; --resume continues after an interruption
 python scripts/train.py --config configs/train/mnv3_os16_aspp.yaml --resume --set seed=43 run_name=mnv3_os16_aspp_s43
 
 # evaluate a checkpoint on the official test split, our protocol and the PV-S3 metric (both are reported)
@@ -134,8 +155,8 @@ Whole paper suite in one go (Windows PowerShell, resumable): `scripts/paper_suit
 
 | Model | Train config | Params (M) | GFLOPs @448 | mIoU_4 ± std |
 |---|---|---|---|---|
-| LiteEL-Seg G2 (ours) | `mnv3_os16_aspp` | 3.43 | 3.85 | 52.97 ± 1.29 |
-| LiteEL-Seg final_e6 (ours) | `final_e6` | 3.17 | 2.28 | 51.75 ± 1.43 |
+| LiteEL-Seg (ours) | `mnv3_os16_aspp` | 3.43 | 3.85 | 52.97 ± 1.29 |
+| LiteEL-Seg-S32 (ours) | `final_e6` | 3.17 | 2.28 | 51.75 ± 1.43 |
 | DeepLabV3+ ResNet-50 | `final_r50` | 26.68 | 56.55 | 53.88 ± 1.06 |
 | LR-ASPP MobileNetV3-L | `ps_b1_lraspp` | 3.22 | 3.19 | 53.20 ± 0.78 |
 | SegFormer-B0 | `ps_b2_segformer_b0` | 3.72 | 10.37 | 49.05 ± 0.85 |
@@ -144,9 +165,39 @@ Whole paper suite in one go (Windows PowerShell, resumable): `scripts/paper_suit
 
 Checkpoints are released separately (see `RELEASE_ASSETS.md` for names and sha256); they are not part of this package.
 
-## Citation and licences
+## Citation
 
-- Code: MIT (`LICENSE`); cite this work with `CITATION.cff`.
+The paper is under review. Until it is published, please cite it as below (placeholder: volume, pages and DOI will be added after
+publication):
+
+```bibtex
+@article{zafar2026background,
+  author  = {Zafar, Muhammad Abdul Rehman and Khan, Noman Mujeeb},
+  title   = {Background-Aware Evaluation and Efficient Segmentation of Defects in Photovoltaic Electroluminescence Images},
+  journal = {Engineering Applications of Artificial Intelligence},
+  year    = {2026},
+  note    = {Under review}
+}
+```
+
+To cite the code, use `CITATION.cff` (GitHub also offers it under "Cite this repository"):
+
+```bibtex
+@software{zafar2026liteelseg,
+  author    = {Zafar, Muhammad Abdul Rehman and Khan, Noman Mujeeb},
+  title     = {Background-Aware Evaluation and Efficient Segmentation of Defects in Photovoltaic Electroluminescence Images},
+  version   = {1.0.0},
+  year      = {2026},
+  month     = {11},
+  license   = {MIT},
+  url       = {https://github.com/Rehman54454/LiteEL-Seg},
+  note      = {Department of Computer Engineering, Capital University of Science and Technology (CUST), Islamabad, Pakistan}
+}
+```
+
+## Licences and third-party citations
+
+- Code: MIT (`LICENSE`).
 - **UCF-EL-Defect dataset** (follow the licence of https://github.com/ucf-photovoltaics/UCF-EL-Defect). Citation as given
   in its README:
   J. Fioresi, D. J. Colvin, R. Frota, R. Gupta, M. Li, H. P. Seigneur, S. Vyas, S. Oliveira, M. Shah, K. O. Davis,
@@ -174,22 +225,3 @@ Checkpoints are released separately (see `RELEASE_ASSETS.md` for names and sha25
   https://github.com/abj247/PV-S3:
   A. Jha, Y. Rawat, S. Vyas, "Advancing automatic photovoltaic defect detection using semi-supervised semantic segmentation
   of electroluminescence images" (arXiv:2404.13693).
-
-## How to cite this repository
-
-Generated from `CITATION.cff` (GitHub also offers it under "Cite this repository"). The paper citation will be added after
-publication.
-
-```bibtex
-@software{zafar2026liteelseg,
-  author    = {Zafar, Muhammad Abdul Rehman},
-  title     = {LiteEL-Seg: lightweight semantic segmentation of electroluminescence images of solar cells},
-  version   = {1.0.0},
-  year      = {2026},
-  month     = {11},
-  license   = {MIT},
-  url       = {https://github.com/Rehman54454/LiteEL-Seg},
-  note      = {Department of Computer Engineering, Capital University of Science and Technology (CUST), Islamabad, Pakistan}
-}
-% Paper: to be added after publication.
-```

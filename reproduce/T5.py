@@ -3,6 +3,9 @@
   python reproduce/T5.py                 # full pipeline: train (with --resume) -> test -> statistics -> table
   python reproduce/T5.py --from-results  # only rebuild the table from the shipped results/ folder (no data, no GPU)
 
+Every model is tested against DeepLabV3+ ResNet-50 (config final_r50). LiteEL-Seg is config mnv3_os16_aspp and
+LiteEL-Seg-S32 is config final_e6.
+
 Run from the LiteEL-Seg/ folder. Training commands use --resume, so the script can be re-run after an interruption.
 """
 import os

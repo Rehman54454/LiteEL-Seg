@@ -1,11 +1,14 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "LiteEL-Seg: lightweight semantic segmentation of electroluminescence images of solar cells"
+title: "Background-Aware Evaluation and Efficient Segmentation of Defects in Photovoltaic Electroluminescence Images"
 type: software
 license: MIT
 authors:
   - family-names: "Zafar"
     given-names: "Muhammad Abdul Rehman"
+    affiliation: "Department of Computer Engineering, Capital University of Science and Technology (CUST), Islamabad, Pakistan"
+  - family-names: "Khan"
+    given-names: "Noman Mujeeb"
     affiliation: "Department of Computer Engineering, Capital University of Science and Technology (CUST), Islamabad, Pakistan"
 repository-code: "https://github.com/Rehman54454/LiteEL-Seg"
 url: "https://github.com/Rehman54454/LiteEL-Seg"

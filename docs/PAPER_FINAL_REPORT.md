@@ -1,28 +1,28 @@
 # Paper suite: final report
 
-Generated 2026-11-05 after all phases (0–9) finished. Every number below comes from files in `outputs/paper_suite/`. The tables are inserted verbatim from `outputs/paper_suite/tables/`. The full pre-registration, including amendments A1–A7, is reproduced in the appendix.
+Generated 2026-11-05 after all phases (0–9) finished. Every number below comes from files in `outputs/paper_suite/`. The tables are inserted from `outputs/paper_suite/tables/` with the model labels changed to the paper names; no number was changed. The full pre-registration, including amendments A1–A7, is reproduced in the appendix.
 
 ## 1. What was run
 
-- **Phase 1:** seeds 45 and 46 for G2, final_e6 and final_r50, so all three now have 5 seeds (42–46).
+- **Phase 1:** seeds 45 and 46 for LiteEL-Seg, LiteEL-Seg-S32 and DeepLabV3+ ResNet-50, so all three now have 5 seeds (42–46).
 - **Phase 2:** four baselines, 5 seeds each, under the same final recipe:
-  - B1 LR-ASPP MobileNetV3-L;
-  - B2 SegFormer-B0;
-  - B3 U-Net ResNet-18;
-  - B4 DeepLabV3+ MobileNetV2.
-- **B5 PV-MambaSeg was skipped.** The released code cannot build the model; the reasons are in `skipped/ps_b5_pvmambaseg.txt`.
-- **Phase 2 selection:** on VALIDATION, the rule picked B1 and B4 (`selection.json`). The validation mIoU_4 means were:
+  - LR-ASPP MobileNetV3-L;
+  - SegFormer-B0;
+  - U-Net ResNet-18;
+  - DeepLabV3+ MobileNetV2.
+- **PV-MambaSeg was skipped.** The released code cannot build the model; the reasons are in `skipped/ps_b5_pvmambaseg.txt`.
+- **Phase 2 selection:** on VALIDATION, the rule picked LR-ASPP MobileNetV3-L and DeepLabV3+ MobileNetV2 (`selection.json`). The validation mIoU_4 means were:
 
-  | B1 | B4 | B2 | B3 |
+  | LR-ASPP MobileNetV3-L | DeepLabV3+ MobileNetV2 | SegFormer-B0 | U-Net ResNet-18 |
   |---|---|---|---|
   | 41.71 | 38.53 | 37.88 | 31.90 |
 
 - **Phase 3:**
-  - final_e6 network trained the PV-S3 way (e7), seeds 42–46;
-  - G2 trained the PV-S3 way, seeds 42–46;
-  - B1 and B4 trained the PV-S3 way, 5 seeds each;
+  - LiteEL-Seg-S32 network trained the PV-S3 way (e7), seeds 42–46;
+  - LiteEL-Seg trained the PV-S3 way, seeds 42–46;
+  - LR-ASPP MobileNetV3-L and DeepLabV3+ MobileNetV2 trained the PV-S3 way, 5 seeds each;
   - one run of the official PV-S3 code (amendments A5 and A7).
-- **Phase 4:** CSB `dataset_20221008` with G2, final_e6, final_r50, B1 and B4, 5 seeds each.
+- **Phase 4:** CSB `dataset_20221008` with LiteEL-Seg, LiteEL-Seg-S32, DeepLabV3+ ResNet-50, LR-ASPP MobileNetV3-L and DeepLabV3+ MobileNetV2, 5 seeds each.
 - **Phases 5–9:** statistics, efficiency, figures, tables, and the `release/` package.
 - **Integrity rules held:**
   - The official test split was evaluated once per phase, after training, and never used for a decision.
@@ -42,44 +42,44 @@ Generated 2026-11-05 after all phases (0–9) finished. Every number below comes
 
 ### UCF-EL official test, our protocol (Tables 4 and 5; Figure 5)
 
-**DeepLabV3+-R50 has the highest mean, 53.88 ± 1.06.** G2 is 0.92 points below it (52.97 ± 1.29), with 14.7× fewer GFLOPs and 5.4× faster CPU inference (9.3 vs 50.4 ms).
+**DeepLabV3+ ResNet-50 has the highest mean, 53.88 ± 1.06.** LiteEL-Seg is 0.92 points below it (52.97 ± 1.29), with 14.7× fewer GFLOPs and 5.4× faster CPU inference (9.3 vs 50.4 ms).
 
-**G2 vs R50:**
+**LiteEL-Seg vs DeepLabV3+ ResNet-50:**
 - The difference is not statistically significant: Welch p = 0.256 (Holm 0.511), paired p = 0.332.
 - Equivalence at the pre-registered ±2.0 margin is **not** shown: TOST p = 0.093, 90 % CI of Δ [−2.31, +0.48].
 - With 5 seeds, equivalence would have been declared only at a margin of ±2.31.
-- The honest reading: "no detectable difference, and the gap is at most about 2.3 points (90 % confidence)".
+- The honest reading: "not significantly different (Holm p = 0.51), not proven equivalent at ±2 points (TOST p = 0.093); with 90 % confidence the gap is at most about 2.3 points".
 
-**final_e6 vs R50:**
-- final_e6 is 2.13 points below R50 (51.75 ± 1.43).
+**LiteEL-Seg-S32 vs DeepLabV3+ ResNet-50:**
+- LiteEL-Seg-S32 is 2.13 points below DeepLabV3+ ResNet-50 (51.75 ± 1.43).
 - Welch p = 0.030 is uncorrected; after Holm correction p = 0.091, so not significant.
-- Not equivalent at ±2: TOST p = 0.564, smallest margin ±3.63.
+- Not proven equivalent at ±2: TOST p = 0.564, smallest margin ±3.63.
 - It is the cheapest model: 2.28 GFLOPs, 6.5 ms on CPU.
 
-**LR-ASPP MobileNetV3-L (B1), an off-the-shelf torchvision model, matches G2.**
+**LR-ASPP MobileNetV3-L, an off-the-shelf torchvision model, has a mean similar to LiteEL-Seg.**
 - Accuracy: 53.20 ± 0.78 vs 52.97 ± 1.29.
 - Cost: slightly lower, 3.19 vs 3.85 GFLOPs, 7.7 vs 9.3 ms on CPU.
-- This is the most important finding for how the paper is framed: **G2's accuracy–cost trade-off is not better than a standard lightweight baseline trained with the same recipe.** What the work contributes is the training recipe and the protocol analysis, not the architecture.
+- This is the most important finding for how the paper is framed: **LiteEL-Seg's accuracy–cost trade-off is not better than a standard lightweight baseline trained with the same recipe.** What the work contributes is the training recipe and the protocol analysis, not the architecture.
 
-**The other baselines are clearly worse than R50 (Holm-corrected Welch):**
+**The other baselines are clearly worse than DeepLabV3+ ResNet-50 (Holm-corrected Welch):**
 
-| Baseline | Δ vs R50 | Holm p |
+| Baseline | Δ vs DeepLabV3+ ResNet-50 | Holm p |
 |---|---|---|
 | SegFormer-B0 | −4.83 | < 0.001 |
 | U-Net R18 | −4.24 | < 0.001 |
 | DeepLabV3+ MobileNetV2 | −2.78 | 0.047 |
 
-**Per class.** Every model is close on crack (68.5–69.0) and contact (50.4–52.6), though corrosion varies more (59.9–65.5). The models differ mainly on **interconnect**, from 13.4 (U-Net) to 29.5 (R50), with G2 at 27.6. Interconnect is also the least stable class across seeds. The confusion matrices (Figure 4) show that 60–64 % of interconnect pixels are predicted as background by both G2 and R50.
+**Per class.** Every model is close on crack (68.5–69.0) and contact (50.4–52.6), though corrosion varies more (59.9–65.5). The models differ mainly on **interconnect**, from 13.4 (U-Net) to 29.5 (DeepLabV3+ ResNet-50), with LiteEL-Seg at 27.6. Interconnect is also the least stable class across seeds. The confusion matrices (Figure 4) show that 60–64 % of interconnect pixels are predicted as background by both LiteEL-Seg and DeepLabV3+ ResNet-50.
 
-**Test images vs seeds.** Image-bootstrap 95 % CIs (1,000 resamples) are much wider than the seed CIs; G2 is [49.3, 55.3] and R50 is [49.2, 58.2]. Which test images are drawn matters more than which seed is used, so a difference of about 1 point between models should not be over-interpreted.
+**Test images vs seeds.** Image-bootstrap 95 % CIs (1,000 resamples) are much wider than the seed CIs; LiteEL-Seg is [49.3, 55.3] and DeepLabV3+ ResNet-50 is [49.2, 58.2]. Which test images are drawn matters more than which seed is used, so a difference of about 1 point between models should not be over-interpreted.
 
 ### Protocol (Tables 2 and 3; Figure 1)
 
-**Faithfulness check.** The official PV-S3 code, run with all labels and the unsupervised weight set to 0, scores **80.88** on the PV-S3 list. Their published SSL result with 100 % labels is 74.75. Our re-implementation of their recipe on the same R50 gets 87.53 (1 seed, from the earlier protocol work). Our PV-S3-way runs (final_e6 network 78.31, G2 73.44) therefore sit in the same range as the official code. The PV-S3 recipe is reproduced faithfully, and the published numbers are not inflated by our setup.
+**Faithfulness check.** The official PV-S3 code, run with all labels and the unsupervised weight set to 0, scores **80.88** on the PV-S3 list. Their published SSL result with 100 % labels is 74.75. Our re-implementation of their recipe on the same DeepLabV3+ ResNet-50 gets 87.53 (1 seed, from the earlier protocol work). Our PV-S3-way runs (LiteEL-Seg-S32 network 78.31, LiteEL-Seg 73.44) therefore sit in the same range as the official code. The PV-S3 recipe is reproduced faithfully, and the published numbers are not inflated by our setup.
 
 **Why PV-S3-way scores are high.** Under the PV-S3 metric, models trained with background ignored reach 73–87. Scored on the same predictions with background counted, they reach only **6–9** mIoU_4 (Table 3), because they label almost every pixel as a defect (Figure 1). The PV-S3 metric excludes background from both loss and score, which hides this.
 
-**The ranking flips between protocols.** On their metric, B1 (86.8) and B4 (84.3) trained the PV-S3 way beat every final-recipe model. On ours, the same models are near-useless. So scores from the two protocols must never be compared directly.
+**The ranking flips between protocols.** On their metric, LR-ASPP (86.8) and DeepLabV3+ MobileNetV2 (84.3) trained the PV-S3 way beat every final-recipe model. On ours, the same models are near-useless. So scores from the two protocols must never be compared directly.
 
 **Our final-recipe models under the PV-S3 metric** score 65–68 on the official test split. That is lower than the PV-S3-way models, even though they are far better segmenters. The PV-S3 metric rewards marking every pixel as a defect.
 
@@ -94,15 +94,15 @@ Their logged `Mean_IoU` (64.71) averages five bins, one of which is the always-z
 
 | Model | mIoU_3 |
 |---|---|
-| final_e6 | 47.41 ± 0.75 |
-| DeepLabV3+ MobileNetV2 (B4) | 46.92 ± 1.16 |
-| R50 | 46.63 ± 0.90 |
-| G2 | 46.17 ± 2.86 |
-| LR-ASPP (B1) | **40.65 ± 0.37** |
+| LiteEL-Seg-S32 | 47.41 ± 0.75 |
+| DeepLabV3+ MobileNetV2 | 46.92 ± 1.16 |
+| DeepLabV3+ ResNet-50 | 46.63 ± 0.90 |
+| LiteEL-Seg | 46.17 ± 2.86 |
+| LR-ASPP MobileNetV3-L | **40.65 ± 0.37** |
 
-- **No light model differs significantly from R50** (Holm p ≥ 0.54).
-- **B1 is clearly worse** (Holm p < 0.001), mainly on crack and gridline. So B1's strong UCF-EL result does not transfer, while G2 and final_e6 hold up.
-- **Exploratory TOST** (not pre-registered for CSB): final_e6 is equivalent to R50 at ±2 (p = 0.024, smallest margin ±1.75). G2 is not (p = 0.153, ±3.19), because one bad seed (s45) gives it high variance.
+- **LiteEL-Seg, LiteEL-Seg-S32 and DeepLabV3+ MobileNetV2 are not significantly different from DeepLabV3+ ResNet-50** (Holm p ≥ 0.54).
+- **LR-ASPP is significantly worse** (Holm p < 0.001), mainly on crack and gridline. Its UCF-EL result does not carry over to CSB, while LiteEL-Seg and LiteEL-Seg-S32 show no such drop.
+- **Exploratory TOST** (not pre-registered for CSB): LiteEL-Seg-S32 passes the ±2 test against DeepLabV3+ ResNet-50 (p = 0.024, smallest margin ±1.75). LiteEL-Seg does not (p = 0.153, ±3.19), because one bad seed (s45) gives it high variance.
 - **Caveats:**
   - CSB test has only 72 cells;
   - 36 of them come from modules that also appear in train, since the benchmark splits by cell;
@@ -111,31 +111,31 @@ Their logged `Mean_IoU` (64.71) averages five bins, one of which is the always-z
 ### Efficiency (Table 4; `efficiency/efficiency.json`)
 
 - **FLOPs** are measured with thop (2 × MACs) at 1×3×448×448 and cross-checked with `torch.utils.flop_counter`; the two agree within 7 % for every model except SegFormer-B0 (11 %). thop likely undercounts attention.
-- **ONNX export** (opset 17) matches PyTorch: max-abs-diff on the logits of the 5 check images is 3 × 10⁻⁵ to 1.4 × 10⁻⁴ across models (per model in `efficiency.json`). For G2 the argmax is identical on every pixel.
-- **CPU latency** (Ryzen 7 7700, ONNX Runtime, batch 1) separates the models clearly. It is 6.5–11.9 ms for the light models and 50.4 ms for R50.
-- **GPU latency at batch 1** (RTX 5060 Ti) is 4–13 ms for every model, with no ordering by model size. At this size it measures per-layer launch overhead, not compute, so it should not be used to rank models. Batch-32 throughput is the meaningful GPU number: G2 759, final_e6 1062 and R50 253 img/s.
+- **ONNX export** (opset 17) matches PyTorch: max-abs-diff on the logits of the 5 check images is 3 × 10⁻⁵ to 1.4 × 10⁻⁴ across models (per model in `efficiency.json`). For LiteEL-Seg the argmax is identical on every pixel.
+- **CPU latency** (Ryzen 7 7700, ONNX Runtime, batch 1) separates the models clearly. It is 6.5–11.9 ms for the light models and 50.4 ms for DeepLabV3+ ResNet-50.
+- **GPU latency at batch 1** (RTX 5060 Ti) is 4–13 ms for every model, with no ordering by model size. At this size it measures per-layer launch overhead, not compute, so it should not be used to rank models. Batch-32 throughput is the meaningful GPU number: LiteEL-Seg 759, LiteEL-Seg-S32 1062 and DeepLabV3+ ResNet-50 253 img/s.
 
 ### Ablation (Table 6; Figure 8)
 
-The 2×2 design (output stride × LightASPP) shows an interaction: LightASPP helps only at output stride 16 (G2, 53.22) and hurts at stride 32 (G1, 48.09). Rows use the development seeds (42–44). The planned path to G2 and the negative results are listed as they were.
+The 2×2 design (output stride × LightASPP) shows an interaction: LightASPP helps only at output stride 16 (LiteEL-Seg, 53.22) and hurts at stride 32 (G1, 48.09). Rows use the development seeds (42–44). The planned path to LiteEL-Seg and the negative results are listed as they were.
 
 ## 3. Claims we can safely make
 
-1. A 3.4 M-parameter model (G2) reaches 52.97 ± 1.29 test mIoU_4 on the official UCF-EL split, counting background, with 5 seeds. It uses 14.7× fewer GFLOPs and is 5.4× faster on CPU than DeepLabV3+-R50 (53.88 ± 1.06). The difference is not statistically significant (Holm p = 0.51).
-2. With 90 % confidence, G2 is at most 2.31 points below R50 (TOST 90 % CI [−2.31, +0.48]).
-3. With a common, carefully tuned recipe, several light models (G2, LR-ASPP, final_e6) come within about 2 points of R50 on UCF-EL. Some others do not: SegFormer-B0, U-Net-R18 and DeepLabV3+-MNv2 are significantly worse.
+1. A 3.4 M-parameter model (LiteEL-Seg) reaches 52.97 ± 1.29 test mIoU_4 on the official UCF-EL split, counting background, with 5 seeds. It uses 14.7× fewer GFLOPs and is 5.4× faster on CPU than DeepLabV3+ ResNet-50 (53.88 ± 1.06). The two are not significantly different (Holm p = 0.51), not proven equivalent at ±2 points (TOST p = 0.093).
+2. With 90 % confidence, LiteEL-Seg is at most 2.31 points below DeepLabV3+ ResNet-50 (TOST 90 % CI [−2.31, +0.48]).
+3. With a common, carefully tuned recipe, several light models (LiteEL-Seg, LR-ASPP, LiteEL-Seg-S32) come within about 2 points of DeepLabV3+ ResNet-50 on UCF-EL. Some others do not: SegFormer-B0, U-Net-R18 and DeepLabV3+-MNv2 are significantly worse.
 4. The PV-S3 protocol, with background excluded from loss and metric, can hide near-total false positives. Models trained this way score 73–87 on their metric but 6–9 when background counts, on the same predictions. The official PV-S3 code reproduces this behaviour (80.88 on their metric).
-5. On a second dataset (CSB), G2 and final_e6 perform on par with R50 (no significant differences). The LR-ASPP baseline drops by 6 points there.
+5. On a second dataset (CSB), LiteEL-Seg and LiteEL-Seg-S32 are not significantly different from DeepLabV3+ ResNet-50 (Holm p ≥ 0.54); this does not prove equivalence. The LR-ASPP baseline drops by 6 points there.
 6. Interconnect is the hardest and least stable class for every model; most of its pixels are predicted as background.
 7. Every test-set number was produced once, after training, with selection rules fixed in advance (`PREREGISTRATION.md`, amendments dated).
 
 ## 4. Claims we must avoid
 
-1. **"G2 is equivalent to R50."** The pre-registered TOST at ±2 failed (p = 0.093). Say "not significantly different; at most 2.3 points lower".
-2. **"G2 / LiteEL-Seg is a better architecture than existing lightweight models."** Off-the-shelf LR-ASPP matches it on UCF-EL with fewer FLOPs. The architecture is not the contribution on UCF-EL. The fair statement is that G2 is more robust across the two datasets than LR-ASPP.
+1. **"LiteEL-Seg is equivalent to DeepLabV3+ ResNet-50."** The pre-registered TOST at ±2 failed (p = 0.093). Say "not significantly different (Holm p = 0.51), not proven equivalent at ±2 points (TOST p = 0.093)".
+2. **"LiteEL-Seg is a better architecture than existing lightweight models."** Off-the-shelf LR-ASPP has a similar mean on UCF-EL with fewer FLOPs. The architecture is not the contribution on UCF-EL. The fair statement is that LiteEL-Seg did not show the drop that LR-ASPP shows on CSB, on the two datasets tested.
 3. **"We outperform PV-S3 / the state of the art."** The protocols are incompatible, and their headline numbers cannot be compared with ours in either direction.
-4. **"G2 is faster on GPU."** At batch 1 the GPU latencies are overhead-dominated and do not separate the models. Claim CPU latency and batch-32 throughput only.
-5. **"final_e6 is equivalent to R50"** on UCF-EL: its TOST failed (p = 0.564). The CSB equivalence is exploratory only.
+4. **"LiteEL-Seg is faster on GPU."** At batch 1 the GPU latencies are overhead-dominated and do not separate the models. Claim CPU latency and batch-32 throughput only.
+5. **"LiteEL-Seg-S32 is equivalent to DeepLabV3+ ResNet-50"** on UCF-EL: its TOST failed (p = 0.564). The CSB equivalence is exploratory only.
 6. **Any claim about PV-MambaSeg.** It was not reproduced. Its published 53.02 (mIoU_4 derived from their 61.81, which includes background) uses their own 8:1:1 split and cannot be compared with ours.
 7. **Results on unseen modules or factories.** The UCF-EL test shares modules with train, and so do half of the CSB test cells. Neither dataset tests transfer to new production lines.
 8. **Precision below about 1 point.** The image-bootstrap CIs are 5–9 points wide, so test-image sampling dominates.
@@ -145,13 +145,13 @@ The 2×2 design (output stride × LightASPP) shows an interaction: LightASPP hel
 
 | Figure | Path | Content |
 |---|---|---|
-| 1 | `outputs/paper_suite/figures/fig1_protocol_illustration.{png,pdf}` | Same cell: PV-S3-way model vs G2. Magenta = defect predicted on background. Both metrics are shown. Seeded draw. |
-| 2 | `outputs/paper_suite/figures/fig2_qualitative.{png,pdf}` | 2 cells per class (seeded draw), with G2, R50 and LR-ASPP. |
-| 3 | `outputs/paper_suite/figures/fig3_failure_cases.{png,pdf}` | Failure cases selected by a fixed rule on G2 s42: interconnect and small-spot corrosion. |
-| 4 | `outputs/paper_suite/figures/fig4_confusion_matrices.{png,pdf}` | Row-normalised confusion matrices, G2 vs R50, over 5 seeds. |
+| 1 | `outputs/paper_suite/figures/fig1_protocol_illustration.{png,pdf}` | Same cell: PV-S3-way model vs LiteEL-Seg. Magenta = defect predicted on background. Both metrics are shown. Seeded draw. |
+| 2 | `outputs/paper_suite/figures/fig2_qualitative.{png,pdf}` | 2 cells per class (seeded draw), with LiteEL-Seg, DeepLabV3+ ResNet-50 and LR-ASPP. |
+| 3 | `outputs/paper_suite/figures/fig3_failure_cases.{png,pdf}` | Failure cases selected by a fixed rule on LiteEL-Seg s42: interconnect and small-spot corrosion. |
+| 4 | `outputs/paper_suite/figures/fig4_confusion_matrices.{png,pdf}` | Row-normalised confusion matrices, LiteEL-Seg vs DeepLabV3+ ResNet-50, over 5 seeds. |
 | 5 | `outputs/paper_suite/figures/fig5_accuracy_vs_gflops.{png,pdf}` | Test mIoU_4 (95 % t-CI) vs GFLOPs, log x-axis. |
 | 6 | `outputs/paper_suite/figures/fig6_training_curves.{png,pdf}` | Validation mIoU_4 and training loss: mean and range over 5 seeds. |
-| 7 | `outputs/paper_suite/figures/fig7_architecture.{png,pdf}` | G2 architecture. |
+| 7 | `outputs/paper_suite/figures/fig7_architecture.{png,pdf}` | LiteEL-Seg architecture. |
 | 8 | `outputs/paper_suite/figures/fig8_ablation.{png,pdf}` | 2×2 ablation and the ablation path. |
 
 ## 6. Other outputs
@@ -194,9 +194,9 @@ UCF-EL val is a module-disjoint 10 % hold-out of the official training split; th
 | PV-S3 paper: DeepLabV3+ FSL (published) | 1 | 70.84 | 88.4 / 52.9 / 59.7 / 82.4 | PV-S3 val (their masks) |
 | PV-S3 paper: PV-S3 SSL, 100 % labels (published) | 1 | 74.75 | 91.8 / 58.3 / 53.9 / 95.3 | PV-S3 val (their masks) |
 | Official PV-S3 code, all labels, unsup. weight 0 (this work) | 1 | 80.88 | 94.4 / 81.6 / 52.8 / 94.7 | PV-S3 val ∩ UCF masks (2,202) |
-| DeepLabV3+-R50, our re-implementation of their recipe | 1 | 87.53 | 94.5 / 82.4 / 76.4 / 96.8 | PV-S3 val ∩ UCF masks (2,202) |
-| final_e6 network, PV-S3 way | 5 | 78.31 ± 2.57 | 93.4 / 78.8 / 57.8 / 83.3 | PV-S3 val ∩ UCF masks (2,202) |
-| G2 network, PV-S3 way | 5 | 73.44 ± 6.70 | 92.6 / 75.4 / 51.5 / 74.2 | PV-S3 val ∩ UCF masks (2,202) |
+| DeepLabV3+ ResNet-50, our re-implementation of their recipe | 1 | 87.53 | 94.5 / 82.4 / 76.4 / 96.8 | PV-S3 val ∩ UCF masks (2,202) |
+| LiteEL-Seg-S32 network, PV-S3 way | 5 | 78.31 ± 2.57 | 93.4 / 78.8 / 57.8 / 83.3 | PV-S3 val ∩ UCF masks (2,202) |
+| LiteEL-Seg network, PV-S3 way | 5 | 73.44 ± 6.70 | 92.6 / 75.4 / 51.5 / 74.2 | PV-S3 val ∩ UCF masks (2,202) |
 | LR-ASPP MobileNetV3-L, PV-S3 way | 5 | 86.78 ± 0.28 | 95.0 / 83.6 / 72.9 / 95.7 | PV-S3 val ∩ UCF masks (2,202) |
 | DeepLabV3+ MobileNetV2, PV-S3 way | 5 | 84.29 ± 1.02 | 94.6 / 82.4 / 65.9 / 94.3 | PV-S3 val ∩ UCF masks (2,202) |
 
@@ -207,12 +207,12 @@ Mean ± sample std over seeds. Under this protocol a defect predicted on backgro
 
 | Model | Training | Evaluated on | PV-S3 metric mIoU_4 | Our metric mIoU_4 (background counted) |
 |---|---|---|---|---|
-| final_e6 network, PV-S3 way | PV-S3 way | PV-S3 list (2,202) | 78.31 ± 2.57 | 6.39 ± 0.31 |
-| G2 network, PV-S3 way | PV-S3 way | PV-S3 list (2,202) | 73.44 ± 6.70 | 6.33 ± 1.05 |
+| LiteEL-Seg-S32 network, PV-S3 way | PV-S3 way | PV-S3 list (2,202) | 78.31 ± 2.57 | 6.39 ± 0.31 |
+| LiteEL-Seg network, PV-S3 way | PV-S3 way | PV-S3 list (2,202) | 73.44 ± 6.70 | 6.33 ± 1.05 |
 | LR-ASPP MobileNetV3-L, PV-S3 way | PV-S3 way | PV-S3 list (2,202) | 86.78 ± 0.28 | 8.21 ± 0.32 |
 | DeepLabV3+ MobileNetV2, PV-S3 way | PV-S3 way | PV-S3 list (2,202) | 84.29 ± 1.02 | 8.70 ± 0.21 |
-| LiteEL-Seg G2 (ours) | final recipe (ours) | official test (2,289) | 66.23 ± 2.29 | 52.97 ± 1.29 |
-| LiteEL-Seg final_e6 (ours) | final recipe (ours) | official test (2,289) | 65.13 ± 1.53 | 51.75 ± 1.43 |
+| LiteEL-Seg (ours) | final recipe (ours) | official test (2,289) | 66.23 ± 2.29 | 52.97 ± 1.29 |
+| LiteEL-Seg-S32 (ours) | final recipe (ours) | official test (2,289) | 65.13 ± 1.53 | 51.75 ± 1.43 |
 | DeepLabV3+ ResNet-50 | final recipe (ours) | official test (2,289) | 68.39 ± 1.33 | 53.88 ± 1.06 |
 
 Models trained with background ignored score high under the PV-S3 metric but label almost every pixel as a defect, which only the protocol that counts background reveals.
@@ -220,10 +220,10 @@ Models trained with background ignored score high under the PV-S3 metric but lab
 <!-- T4_main_comparison.md -->
 #### Main comparison on the official UCF-EL test split (our protocol, final recipe for every model, 5 seeds)
 
-| Model | Params (M) | GFLOPs @448 | R50 / model | CPU ms (ORT, bs 1) | GPU ms (fp16, bs 1) | img/s (bs 32, fp16) | mIoU_4 ± std [95 % CI] | crack | contact | interconnect | corrosion |
+| Model | Params (M) | GFLOPs @448 | DeepLabV3+ ResNet-50 / model | CPU ms (ORT, bs 1) | GPU ms (fp16, bs 1) | img/s (bs 32, fp16) | mIoU_4 ± std [95 % CI] | crack | contact | interconnect | corrosion |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| **LiteEL-Seg G2 (ours)** | 3.43 | 3.85 | 14.7× | 9.3 | 8.33 | 759 | 52.97 ± 1.29 [51.4, 54.6] | 68.5 | 51.8 | 27.6 | 64.0 |
-| LiteEL-Seg final_e6 (ours) | 3.17 | 2.28 | 24.8× | 6.5 | 7.46 | 1062 | 51.75 ± 1.43 [50.0, 53.5] | 69.0 | 51.8 | 21.9 | 64.3 |
+| **LiteEL-Seg (ours)** | 3.43 | 3.85 | 14.7× | 9.3 | 8.33 | 759 | 52.97 ± 1.29 [51.4, 54.6] | 68.5 | 51.8 | 27.6 | 64.0 |
+| LiteEL-Seg-S32 (ours) | 3.17 | 2.28 | 24.8× | 6.5 | 7.46 | 1062 | 51.75 ± 1.43 [50.0, 53.5] | 69.0 | 51.8 | 21.9 | 64.3 |
 | DeepLabV3+ ResNet-50 | 26.68 | 56.55 | 1.0× | 50.4 | 6.54 | 253 | 53.88 ± 1.06 [52.6, 55.2] | 68.7 | 52.6 | 29.5 | 64.7 |
 | LR-ASPP MobileNetV3-L | 3.22 | 3.19 | 17.7× | 7.7 | 5.92 | 1061 | 53.20 ± 0.78 [52.2, 54.2] | 68.5 | 50.4 | 28.5 | 65.5 |
 | SegFormer-B0 | 3.72 | 10.37 | 5.5× | 34.4 | 8.71 | 364 | 49.05 ± 0.85 [48.0, 50.1] | 68.7 | 50.8 | 16.8 | 59.9 |
@@ -233,18 +233,18 @@ Models trained with background ignored score high under the PV-S3 metric but lab
 GFLOPs = 2 × MACs counted with thop at 1×3×448×448. CPU: AMD Ryzen 7 7700, ONNX Runtime, all cores; GPU: RTX 5060 Ti. Per-class columns are IoU (%), seed means; seed std, t-CIs and image-bootstrap CIs are in stats/main.json.
 
 <!-- T5_statistical_tests.md -->
-#### Statistical tests against DeepLabV3+-R50 (test mIoU_4, 5 seeds per model)
+#### Statistical tests against DeepLabV3+ ResNet-50 (test mIoU_4, 5 seeds per model)
 
 | Model | Δ mean | Welch | Welch p (Holm) | Paired by seed | Paired p (Holm) | TOST ±2.0: 90 % CI of Δ, p, smallest equivalence margin |
 |---|---|---|---|---|---|---|
-| LiteEL-Seg G2 (ours) | -0.92 | t=-1.23, df=7.7, p=0.256 | 0.511 | t=-1.10, p=0.332 | 0.332 | [-2.31, 0.48], p=0.093, ±2.31 |
-| LiteEL-Seg final_e6 (ours) | -2.13 | t=-2.68, df=7.4, p=0.030 | 0.091 | t=-2.59, p=0.061 | 0.183 | [-3.63, -0.63], p=0.564, ±3.63 |
+| LiteEL-Seg (ours) | -0.92 | t=-1.23, df=7.7, p=0.256 | 0.511 | t=-1.10, p=0.332 | 0.332 | [-2.31, 0.48], p=0.093, ±2.31 |
+| LiteEL-Seg-S32 (ours) | -2.13 | t=-2.68, df=7.4, p=0.030 | 0.091 | t=-2.59, p=0.061 | 0.183 | [-3.63, -0.63], p=0.564, ±3.63 |
 | LR-ASPP MobileNetV3-L | -0.69 | t=-1.17, df=7.4, p=0.279 | 0.511 | t=-2.14, p=0.099 | 0.198 | – |
 | SegFormer-B0 | -4.83 | t=-7.96, df=7.7, p=<0.001 | <0.001 | t=-7.56, p=0.002 | 0.010 | – |
 | U-Net ResNet-18 | -4.24 | t=-7.40, df=7.1, p=<0.001 | <0.001 | t=-7.53, p=0.002 | 0.010 | – |
 | DeepLabV3+ MobileNetV2 | -2.78 | t=-3.35, df=7.1, p=0.012 | 0.047 | t=-3.27, p=0.031 | 0.124 | – |
 
-Holm–Bonferroni correction within each family (Welch, paired) across all models in the table. TOST is pre-registered for G2 and final_e6 only (margin ±2.0 mIoU_4 points, Welch–Satterthwaite df).
+Holm–Bonferroni correction within each family (Welch, paired) across all models in the table. TOST is pre-registered for LiteEL-Seg and LiteEL-Seg-S32 only (margin ±2.0 mIoU_4 points, Welch–Satterthwaite df).
 
 <!-- T6_ablation.md -->
 #### Ablation on the official UCF-EL test split (our protocol, mIoU_4)
@@ -254,37 +254,37 @@ Holm–Bonferroni correction within each family (Welch, paired) across all model
 | Path | stage1_base_v2 (MNv4-S, 299 px) | 1 | 46.39 |
 | Path | E1: inverse-sqrt weights capped 3× + background OHEM | 1 | 47.37 |
 | Path | E2: resolution 448 | 1 | 41.66 |
-| Path | E6 = final_e6: MobileNetV3-L + rare-class cap 10× | 3 | 52.08 ± 1.74 |
-| Path | G2: + output stride 16 + LightASPP-64 | 3 | 53.22 ± 1.75 |
-| 2×2 | OS 32, plain lateral (final_e6) | 3 | 52.08 ± 1.74 |
+| Path | E6 = LiteEL-Seg-S32: MobileNetV3-L + rare-class cap 10× | 3 | 52.08 ± 1.74 |
+| Path | LiteEL-Seg: + output stride 16 + LightASPP-64 | 3 | 53.22 ± 1.75 |
+| 2×2 | OS 32, plain lateral (LiteEL-Seg-S32) | 3 | 52.08 ± 1.74 |
 | 2×2 | OS 32 + LightASPP (G1) | 3 | 48.09 ± 0.88 |
 | 2×2 | OS 16, plain lateral (mnv3_os16) | 3 | 51.10 ± 0.39 |
-| 2×2 | OS 16 + LightASPP (G2) | 3 | 53.22 ± 1.75 |
+| 2×2 | OS 16 + LightASPP (LiteEL-Seg) | 3 | 53.22 ± 1.75 |
 | Negative | E5: cap 10× on MNv4-S | 1 | 37.60 |
 | Negative | E3: MobileNetV4-M encoder | 1 | 48.56 |
 | Negative | E4: extra losses | 1 | 33.83 |
-| Negative | E8: knowledge distillation from R50 | 3 | 50.81 ± 3.32 |
+| Negative | E8: knowledge distillation from DeepLabV3+ ResNet-50 | 3 | 50.81 ± 3.32 |
 | Negative | E9: context block | 1 | 48.44 |
 | Negative | EfficientNet-B1 encoder (s43 re-evaluated at epoch 100) | 3 | 51.23 ± 0.90 |
 | Negative | MobileNetV3-L, wide decoder | 1 | 50.43 |
-| Negative | G2 + ASPP 128 (H1) | 3 | 51.32 ± 1.98 |
-| Negative | G2 + stride-8 coordinate attention (H2) | 3 | 51.40 ± 1.27 |
-| Negative | G2 + both (H3) | 3 | 51.74 ± 1.99 |
-| Negative | final_e6 + Lovász fine-tune | 1 | 48.91 |
-| Negative | final_e6, 200 epochs | 1 | 51.11 |
-| Negative | final_e6, interconnect cap 20× | 1 | 49.30 |
-| Negative | final_e6 greedy weight soup | 1 | 51.72 |
-| Negative | final_e6 uniform weight soup | 1 | 0.00 |
+| Negative | LiteEL-Seg + ASPP 128 (H1) | 3 | 51.32 ± 1.98 |
+| Negative | LiteEL-Seg + stride-8 coordinate attention (H2) | 3 | 51.40 ± 1.27 |
+| Negative | LiteEL-Seg + both (H3) | 3 | 51.74 ± 1.99 |
+| Negative | LiteEL-Seg-S32 + Lovász fine-tune | 1 | 48.91 |
+| Negative | LiteEL-Seg-S32, 200 epochs | 1 | 51.11 |
+| Negative | LiteEL-Seg-S32, interconnect cap 20× | 1 | 49.30 |
+| Negative | LiteEL-Seg-S32 greedy weight soup | 1 | 51.72 |
+| Negative | LiteEL-Seg-S32 uniform weight soup | 1 | 0.00 |
 
 Ablation rows use the seeds available from the development phase (42-44); the main comparison (Table 4) uses 5 seeds.
 
 <!-- T7_csb.md -->
 #### Second dataset: CSB dataset_20221008 (official split, 72 test images), final recipe, 5 seeds
 
-| Model | n | mIoU_3 ± std [95 % CI] (ours) | crack | gridline | inactive | PV-S3 metric mIoU_3 | Welch vs R50 |
+| Model | n | mIoU_3 ± std [95 % CI] (ours) | crack | gridline | inactive | PV-S3 metric mIoU_3 | Welch vs DeepLabV3+ ResNet-50 |
 |---|---|---|---|---|---|---|---|
-| LiteEL-Seg G2 (ours) | 5 | 46.17 ± 2.86 [42.6, 49.7] | 38.3 | 36.2 | 64.0 | 61.32 ± 3.27 | p=0.746 (Holm 1.000) |
-| LiteEL-Seg final_e6 (ours) | 5 | 47.41 ± 0.75 [46.5, 48.3] | 38.8 | 36.5 | 66.9 | 63.15 ± 1.15 | p=0.180 (Holm 0.541) |
+| LiteEL-Seg (ours) | 5 | 46.17 ± 2.86 [42.6, 49.7] | 38.3 | 36.2 | 64.0 | 61.32 ± 3.27 | p=0.746 (Holm 1.000) |
+| LiteEL-Seg-S32 (ours) | 5 | 47.41 ± 0.75 [46.5, 48.3] | 38.8 | 36.5 | 66.9 | 63.15 ± 1.15 | p=0.180 (Holm 0.541) |
 | DeepLabV3+ ResNet-50 | 5 | 46.63 ± 0.90 [45.5, 47.7] | 39.3 | 36.2 | 64.4 | 61.26 ± 0.63 | – |
 | LR-ASPP MobileNetV3-L | 5 | 40.65 ± 0.37 [40.2, 41.1] | 28.0 | 24.3 | 69.6 | 52.37 ± 0.73 | p=<0.001 (Holm <0.001) |
 | DeepLabV3+ MobileNetV2 | 5 | 46.92 ± 1.16 [45.5, 48.4] | 38.8 | 35.3 | 66.6 | 61.52 ± 1.27 | p=0.677 (Holm 1.000) |
@@ -473,6 +473,9 @@ Our protocol counts background; mIoU_3 is the mean IoU of the three defect class
 Development runs are indexed read-only from outputs/logs (EXISTING_RESULTS.md); paper-suite runs from outputs/paper_suite/test.
 
 ## Appendix: pre-registration (verbatim copy of `outputs/paper_suite/PREREGISTRATION.md`)
+
+The text below is frozen, so it keeps the internal names. In the paper: G2 = LiteEL-Seg, final_e6 = LiteEL-Seg-S32, final_r50 =
+DeepLabV3+ ResNet-50, B1 = LR-ASPP MobileNetV3-L, B2 = SegFormer-B0, B3 = U-Net ResNet-18, B4 = DeepLabV3+ MobileNetV2.
 
 ## Pre-registration: LiteEL-Seg paper suite (EAAI)
 

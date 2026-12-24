@@ -1,5 +1,11 @@
 # Experiments E1–E4: Class Weights, Resolution, Encoder, Auxiliary Losses
 
+> **Development report, kept for transparency; not a source for paper claims.** Model names follow the paper: LiteEL-Seg
+> (`mnv3_os16_aspp`), LiteEL-Seg-S32 (`final_e6`), DeepLabV3+ ResNet-50 (`final_r50`). "LiteEL-Seg" with another encoder
+> or decoder means an earlier prototype. Results here use at most 3 seeds and are superseded by the 5-seed results in `CLAIMS.md`:
+> LiteEL-Seg 52.97 ± 1.29, LiteEL-Seg-S32 51.75 ± 1.43, DeepLabV3+ ResNet-50 53.88 ± 1.06 mIoU_4. LiteEL-Seg vs
+> DeepLabV3+ ResNet-50: not significantly different (Holm p = 0.51), not proven equivalent at ±2 points (TOST p = 0.093).
+
 - **Date:** 2026-10-25
 - **Environment:** conda env `c2f-seg`, `deterministic=false`. `Dataset/` was not modified.
 - **Runs:**
@@ -36,7 +42,7 @@
 
 ## 1. Main table (official test split, last.pt and avg5)
 
-- Efficiency is measured at each model's inference resolution (299 or 448). For stage1_base_v2 and R50 it is measured at 288.
+- Efficiency is measured at each model's inference resolution (299 or 448). For stage1_base_v2 and DeepLabV3+ ResNet-50 it is measured at 288.
 - **Throughput (bs32 fp16) is the reliable speed number.** bs1 FPS fluctuates by ±30% between measurements of the *same* weights (E2: 141 vs 213, E4: 145 vs 98).
 - The **crack+contact** column (mean of the two stable classes) is the basis for "clearly helped".
 
@@ -51,7 +57,7 @@
 | E3 e3_medium | avg5 (ep 96–100) | 448 | **7.41** | 7.24@448 | 142 | 893 | **48.54** | 68.6 | 51.4 | 7.0 | 67.2 | **60.00** | 2.02 | 0.18 | 60.35 |
 | E4 e4_losses | last (ep 100) | 448 | **7.41** | 7.24@448 | 145 | 904 | **33.83** | **69.3** | **51.8** | 12.1 | **2.2** | **60.55** | 2.25 | **0.10** | 40.62 |
 | E4 e4_losses | avg5 (ep 96–100) | 448 | **7.41** | 7.24@448 | 98 | 903 | **33.70** | 69.3 | 51.8 | 11.8 | 1.9 | **60.54** | 2.25 | 0.10 | 40.47 |
-| *Reference: DeepLabV3+-R50* | best (ep 48) | 299 | 26.68 | 23.37@288 | 199 | 619 | **46.41** | 67.1 | 49.8 | 15.1 | 53.6 | **58.46** | 2.60 | 0.19 | 66.92 |
+| *Reference: DeepLabV3+ ResNet-50* | best (ep 48) | 299 | 26.68 | 23.37@288 | 199 | 619 | **46.41** | 67.1 | 49.8 | 15.1 | 53.6 | **58.46** | 2.60 | 0.19 | 66.92 |
 
 ### Precision / recall (our protocol)
 
@@ -68,7 +74,7 @@ Classes are crack / contact / interconnect / corrosion.
 | E3 | avg5 | 82.6 / 70.6 / 14.3 / 74.0 | 80.3 / 65.4 / 11.9 / 88.0 | 58.14 |
 | E4 | last | 81.3 / 71.3 / 30.4 / 44.6 | 82.4 / 65.5 / 16.7 / **2.2** | 46.40 |
 | E4 | avg5 | 81.3 / 71.2 / 29.9 / 44.4 | 82.4 / 65.6 / 16.3 / 2.0 | 46.29 |
-| DeepLabV3+-R50 | best | 79.2 / 63.3 / 26.1 / 54.9 | 81.5 / 70.0 / 26.5 / 95.7 | 56.37 |
+| DeepLabV3+ ResNet-50 | best | 79.2 / 63.3 / 26.1 / 54.9 | 81.5 / 70.0 / 26.5 / 95.7 | 56.37 |
 
 ### Extra evaluations, last.pt only (inference changes only, no training)
 
@@ -87,7 +93,7 @@ Classes are crack / contact / interconnect / corrosion.
 | Change | Comparison | Δ crack+contact | Verdict |
 |---|---|---|---|
 | Lower class weights + background OHEM (E1) | E1 vs stage1_base_v2, last | **+0.77** (54.77 → 55.54) | **Not clearly.** Below the 1-point bar, but some secondary effects are real: contact precision 61.5 → 67.8, bg→interconnect FP −81% (0.65 → 0.12 M px), mIoU_4 +1.0 (mainly corrosion 59.5 → 69.1). The cost is interconnect **recall** 58.6 → 13.5 (IoU 16.5 → 9.2), so the 3× cap is too low for interconnect. |
-| **Resolution 448 (E2)** | E2 vs E1, last | **+3.36** (55.54 → 58.90) | **Clearly helped on the stable classes:** crack +3.6, contact +3.1, crack precision 75.7 → 81.3, bg→crack FP −29%. It is the first LiteEL model above R50 on crack+contact (58.90 vs 58.46). **But corrosion recall halved** (87.0 → 44.4) and mIoU_4 fell to 41.66. |
+| **Resolution 448 (E2)** | E2 vs E1, last | **+3.36** (55.54 → 58.90) | **Clearly helped on the stable classes:** crack +3.6, contact +3.1, crack precision 75.7 → 81.3, bg→crack FP −29%. It is the first LiteEL model above DeepLabV3+ ResNet-50 on crack+contact (58.90 vs 58.46). **But corrosion recall halved** (87.0 → 44.4) and mIoU_4 fell to 41.66. |
 | **Medium encoder (E3)** | E3 vs E2, last | **+1.12** (58.90 → 60.02) | **Just clears the bar.** Crack +1.3, contact +0.9, lowest bg→crack FP (2.00 M). Corrosion came back on test (67.2), giving the **best mIoU_4 (48.56)**. Cost: 5× params (**7.41 M, over the 6 M budget**), 3.5× GFLOPs (7.24 vs 2.07 at 448), half the throughput (896 vs 1,773 img/s). |
 | Boundary + deep supervision + Skeleton Recall 0.25 (E4) | E4 vs E3, last | +0.53 (60.02 → 60.55) | **Not clearly.** Crack +0.7, contact +0.4, interconnect precision 14.4 → 30.4, bg→inter FP −44%. But **corrosion collapsed** (recall 2.2%, IoU 2.2) and mIoU_4 fell to 33.83. Val corrosion fell from 36 (epoch 47) to 2 (epoch 100) in the same run, so this is a training effect, not test noise. Multi-scale inference does not recover it. Skeleton Recall at 0.25 did *not* cause the crack-precision loss seen in stage 3 (crack precision 81.3, about the same as E2/E3). |
 | EMA weight averaging over the last 5 epochs | avg5 vs last, every run | ≤ 0.06 | **No effect.** The EMA is already a long-horizon average, and the cosine LR is ≈ 0 at epochs 96–100, so averaging adds nothing. Report last.pt. |
@@ -106,13 +112,13 @@ Classes are crack / contact / interconnect / corrosion.
 - no copy-paste, sampler or auxiliary losses
 
 **Why:**
-- **Best test mIoU_4 (48.56) and crack+contact (60.0)** under our protocol: +2.2 mIoU_4 and +1.6 crack+contact over DeepLabV3+-R50 (46.41 / 58.46).
-- About 3.6× fewer params, 3.2× fewer GFLOPs and 1.45× the batch throughput of R50.
+- **Best test mIoU_4 (48.56) and crack+contact (60.0)** under our protocol: +2.2 mIoU_4 and +1.6 crack+contact over DeepLabV3+ ResNet-50 (46.41 / 58.46).
+- About 3.6× fewer params, 3.2× fewer GFLOPs and 1.45× the batch throughput of DeepLabV3+ ResNet-50.
 - It is the only 448 model that kept corrosion on test.
 
 **Caveats:**
 - **It is 7.41 M parameters, above the 6 M target.**
-- If the 6 M budget is firm, use **E2** (small encoder at 448: 1.46 M, 2.07 GFLOPs, about 1,770 img/s). It has the same stable-class quality as R50 (crack+contact 58.9), but needs a corrosion fix before its mIoU_4 is presentable.
+- If the 6 M budget is firm, use **E2** (small encoder at 448: 1.46 M, 2.07 GFLOPs, about 1,770 img/s). Its stable-class score is close to that of DeepLabV3+ ResNet-50 (crack+contact 58.9 vs 58.5), but needs a corrosion fix before its mIoU_4 is presentable.
 
 **Before freezing it, do two things:**
 1. **Fix corrosion (and interconnect) recall instead of relying on luck.**

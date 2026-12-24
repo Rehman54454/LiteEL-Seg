@@ -3,6 +3,11 @@
   python reproduce/T4.py                 # full pipeline: train (with --resume) -> test -> statistics -> table
   python reproduce/T4.py --from-results  # only rebuild the table from the shipped results/ folder (no data, no GPU)
 
+Paper name = config name: LiteEL-Seg = mnv3_os16_aspp, LiteEL-Seg-S32 = final_e6,
+DeepLabV3+ ResNet-50 = final_r50,
+LR-ASPP MobileNetV3-L = ps_b1_lraspp, SegFormer-B0 = ps_b2_segformer_b0, U-Net ResNet-18 = ps_b3_unet_r18,
+DeepLabV3+ MobileNetV2 = ps_b4_dlv3p_mnv2.
+
 Run from the LiteEL-Seg/ folder. Training commands use --resume, so the script can be re-run after an interruption.
 """
 import os

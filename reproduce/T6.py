@@ -3,6 +3,8 @@
   python reproduce/T6.py                 # full pipeline: train (with --resume) -> test -> statistics -> table
   python reproduce/T6.py --from-results  # only rebuild the table from the shipped results/ folder (no data, no GPU)
 
+Paper name = config name: LiteEL-Seg = mnv3_os16_aspp, LiteEL-Seg-S32 = final_e6. Configs g2_* are variants of LiteEL-Seg.
+
 Run from the LiteEL-Seg/ folder. Training commands use --resume, so the script can be re-run after an interruption.
 """
 import os

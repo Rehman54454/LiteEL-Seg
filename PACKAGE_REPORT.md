@@ -83,3 +83,25 @@ Only files inside `LiteEL-Seg/` were changed.
 | Absolute paths in the package | 0 |
 | Excluded or cache folders left behind | 0 |
 | Files outside `LiteEL-Seg/` | 110,835 before and after, 0 added or changed |
+
+## Documentation update (2026-12-25): names and wording of the paper
+
+Paper: "Background-Aware Evaluation and Efficient Segmentation of Defects in Photovoltaic Electroluminescence Images" (Muhammad Abdul
+Rehman Zafar, Noman Mujeeb Khan). Only documentation changed: no code, config values, result files or data splits.
+
+| Item | Change |
+|---|---|
+| Title and authors | Paper title in the `README.md` heading and `CITATION.cff`; Noman Mujeeb Khan added as second author. |
+| Citation | `README.md` has a "Citation" section with a BibTeX placeholder (under review). |
+| Model names | Paper names in the text of `README.md`, `CLAIMS.md`, `configs/INDEX.md` and `docs/`: LiteEL-Seg, LiteEL-Seg-S32, DeepLabV3+ ResNet-50, LR-ASPP MobileNetV3-L, SegFormer-B0, U-Net ResNet-18, DeepLabV3+ MobileNetV2. Mapping table in `README.md`; asset table in `RELEASE_ASSETS.md`; config names in the docstrings of `reproduce/T2.py` and `T4.py`-`T7.py`. |
+| Names kept | File, config, run and checkpoint names; the run lists in `docs/EXISTING_RESULTS.md` (read by `tables.py`) and Table 8; the generated files in `results/tables/`. |
+| Pre-registration | Frozen text unchanged. Naming note A8 added under "Amendments". |
+| Wording | LiteEL-Seg vs DeepLabV3+ ResNet-50: "not significantly different (Holm p = 0.51), not proven equivalent at ±2 points (TOST p = 0.093)". "On par", "matches", "tied" and "R50-level" removed as accuracy claims. |
+| Development reports | Note at the top of 12 reports in `docs/reports/`: at most 3 seeds, superseded by the 5-seed results. |
+
+| Check | Result |
+|---|---|
+| `cffconvert --validate` | "Citation metadata are valid according to schema version 1.2.0." |
+| Test suite, CPU-only machine without the datasets | 90 passed, 5 skipped (3 need CUDA, 2 need the UCF-EL images), 0 failed; same as before the update |
+| `tables.py --from-results` vs `results/tables/` | 16 / 16 files identical (line endings ignored) |
+| `reproduce/*.py` | syntax tree identical apart from the docstrings |

@@ -1,5 +1,11 @@
 # How PV-S3 Gets 70.84% / 74.75% on UCF-EL, and Which Protocol We Should Use
 
+> **Development report, kept for transparency; not a source for paper claims.** Model names follow the paper: LiteEL-Seg
+> (`mnv3_os16_aspp`), LiteEL-Seg-S32 (`final_e6`), DeepLabV3+ ResNet-50 (`final_r50`). "LiteEL-Seg" with another encoder
+> or decoder means an earlier prototype. Results here use at most 3 seeds and are superseded by the 5-seed results in `CLAIMS.md`:
+> LiteEL-Seg 52.97 ± 1.29, LiteEL-Seg-S32 51.75 ± 1.43, DeepLabV3+ ResNet-50 53.88 ± 1.06 mIoU_4. LiteEL-Seg vs
+> DeepLabV3+ ResNet-50: not significantly different (Holm p = 0.51), not proven equivalent at ±2 points (TOST p = 0.093).
+
 - **Date:** 2026-10-25
 - **Environment:** conda env `c2f-seg`, `deterministic=false`. `Dataset/` was not modified.
 - **PV-S3 code:** `https://github.com/abj247/PV-S3`, branch `main`, last pushed 2025-09-26.
@@ -26,12 +32,12 @@
    | Model | Our protocol | PV-S3 protocol |
    |---|---|---|
    | stage 1 best.pt (native) | 37.42 | 64.63 |
-   | DeepLabV3+-R50 calibration | 46.41 | 66.92 |
-   | the same R50 on PV-S3's own val list | 51.87 | 74.63 |
+   | DeepLabV3+ ResNet-50 calibration | 46.41 | 66.92 |
+   | the same DeepLabV3+ ResNet-50 on PV-S3's own val list | 51.87 | 74.63 |
 
    The last row lands exactly between the paper's 70.84 and 74.75.
 3. **Faithful reproduction of their supervised setup.** I re-implemented it: their split, CE with background ignored, 224 crops, SGD/poly, 30 epochs, last epoch reported, full-image evaluation with their metric.
-   - A DeepLabV3+-R50 trained this way scores **87.53** under their protocol, *higher* than the paper.
+   - A DeepLabV3+ ResNet-50 trained this way scores **87.53** under their protocol, *higher* than the paper.
    - The same model scores **8.21** under ours. It never predicts background (background IoU 0.0), because it was never trained to.
    - **So ~70% is reproducible under their protocol and is easily exceeded.** It measures "which defect class is this, given that the pixel is a defect", not segmentation.
 4. **Their split is not the UCF-EL split.**
@@ -124,7 +130,7 @@ There is no FSL code in the repository, so I re-implemented their setup in our p
 - Loss: CE with **background as ignore** (`loss.ignore_background`), no class weights
 - Augmentation: random 0.5–2.0 × 299 resize, 224 crop, h-flip, strong contrast jitter
 - Optimisation: SGD lr 1e-2, momentum 0.9, wd 1e-4, per-iteration poly 0.9, 30 epochs, batch 16
-- Model: DeepLabV3+-R50 at **output stride 8**, as in their dilated backbone
+- Model: DeepLabV3+ ResNet-50 at **output stride 8**, as in their dilated backbone
 - Evaluation: full image, PV-S3 metric, **last epoch**
 
 **What differs:**
@@ -178,14 +184,14 @@ Dataset-level mIoU_4 (classes 1–4), EMA weights. Per-class IoU order: crack / 
 | | PV-S3 val ∩ UCF test | s299 | 45.48 | 67.3 / 45.2 / 6.6 / 62.9 | 68.58 | 78.1 / 60.1 / 45.0 / 91.1 |
 | stage1_base_v2 last.pt (ep 52, Task A) | UCF test | s299 | 46.39 | 63.2 / 46.3 / 16.5 / 59.5 | 68.79 | 78.6 / 61.2 / 57.8 / 77.5 |
 | | PV-S3 val ∩ UCF test | s299 | 45.36 | 68.4 / 46.4 / 4.4 / 62.2 | 70.08 | 81.2 / 61.0 / 56.0 / 82.1 |
-| PV-S3-setup DeepLabV3+-R50 (last, ep 30) | PV-S3 val | native | 8.21 | 12.8 / 4.4 / 2.2 / 13.5 | **87.53** | 94.5 / 82.4 / 76.4 / 96.8 |
+| PV-S3-setup DeepLabV3+ ResNet-50 (last, ep 30) | PV-S3 val | native | 8.21 | 12.8 / 4.4 / 2.2 / 13.5 | **87.53** | 94.5 / 82.4 / 76.4 / 96.8 |
 
 \* For models trained on UCF-EL train, PV-S3 val is contaminated: 1,765 of its 2,202 cells are in UCF-EL train/val. The 437-cell "PV-S3 val ∩ UCF test" rows are the clean comparison on their images.
 
 **How to read the table:**
 - **Recall is identical in both protocols** (the same GT areas). Only precision changes.
   - Under PV-S3 it rises to 88–99% for every model, because background false positives are free.
-  - For example, calib R50 crack precision on UCF test (s299) is 79.2% ours vs 98.1% PV-S3.
+  - For example, calib DeepLabV3+ ResNet-50 crack precision on UCF test (s299) is 79.2% ours vs 98.1% PV-S3.
 - **The PV-S3 metric rewards over-prediction.**
   - Our models (trained to predict background) score 61–75 under it.
   - A model that never predicts background scores 87.5 under it and 8 under ours.
@@ -202,13 +208,13 @@ Dataset-level mIoU_4 (classes 1–4), EMA weights. Per-class IoU order: crack / 
    - Headline = mIoU over the 4 defect classes, plus per-class IoU / precision / recall / F1, plus mIoU_5.
    - Inference at the training scale (`eval.infer_short`), stated explicitly.
    - This penalises false alarms on healthy cell area, which is what matters for inspection. It is also the definition the original UCF-EL code uses (dataset-level confusion matrix, 128 ignored, background included: `training/utils.py:73-95`).
-2. **Our reference numbers.** On the official test split, under this protocol, the honest reference for the PV-S3-class model (DeepLabV3+-R50) is **46.4 mIoU_4** (`calib_deeplabv3plus_r50_s299`). Our models should be compared with that, not with 70.84 / 74.75.
+2. **Our reference numbers.** On the official test split, under this protocol, the honest reference for the PV-S3-class model (DeepLabV3+ ResNet-50) is **46.4 mIoU_4** (`calib_deeplabv3plus_r50_s299`). Our models should be compared with that, not with 70.84 / 74.75.
 3. **Secondary column, for comparison with PV-S3 only.**
    - Report "mIoU_4 (PV-S3 protocol: background pixels ignored)" computed with `eval.protocol: pvs3` on the same official test split.
    - Add a footnote listing the differences: background ignored, a random cell-level split with module overlap, unpublished masks, the last epoch on the reported set.
-   - Example: calib R50 gives 66.9 and stage1_base_v2 last gives 68.8 on UCF test.
+   - Example: calib DeepLabV3+ ResNet-50 gives 66.9 and stage1_base_v2 last gives 68.8 on UCF test.
 4. **Do not train with `ignore_index = 0`** to chase their protocol. It produces a model that is useless as a segmenter (8% mIoU, background IoU 0) while scoring 87.5 on their metric.
-5. **Phrasing for related work:** "PV-S3 reports 70.84 / 74.75 mIoU using a metric that excludes background pixels and a random cell-level split; under that protocol a DeepLabV3+-R50 re-implementation reaches 87.5, while the same metric applied to our model gives X. Under the standard protocol (background counted), DeepLabV3+-R50 reaches 46.4 on the official split."
+5. **Phrasing for related work:** "PV-S3 reports 70.84 / 74.75 mIoU using a metric that excludes background pixels and a random cell-level split; under that protocol a DeepLabV3+ ResNet-50 re-implementation reaches 87.5, while the same metric applied to our model gives X. Under the standard protocol (background counted), DeepLabV3+ ResNet-50 reaches 46.4 on the official split."
 
 ## 6. Appendix: Task A, stage1_base_v2 (diagnosis fixes)
 
@@ -229,7 +235,7 @@ Dataset-level mIoU_4 (classes 1–4), EMA weights. Per-class IoU order: crack / 
 **Result.**
 - Early stop at epoch 52. best.pt = epoch 22 (smoothed monitor 40.25).
 - **Test mIoU_4 = 43.71** (s299 inference, native-resolution metric). The original stage 1 scored 37.42.
-- The last epoch (52) scores **46.39** on test, matching the DeepLabV3+-R50 calibration (46.41) with 1.46 M vs 26.7 M parameters.
+- The last epoch (52) scores **46.39** on test, matching the DeepLabV3+ ResNet-50 calibration (46.41) with 1.46 M vs 26.7 M parameters.
 
 **Remaining selection issue.**
 - With corrosion removed from the monitor, **interconnect (35 val images) now drives early stopping**.
